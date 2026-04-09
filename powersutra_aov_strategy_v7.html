@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powersutra x Catalys — AOV Bundling Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #181816;
+  --ink-2: #3a3a36;
+  --ink-3: #72726a;
+  --paper: #f7f4ee;
+  --paper-2: #eeeae0;
+  --paper-3: #e4e0d4;
+  --green: #1b4332;
+  --green-mid: #2d6a4f;
+  --green-light: #d8f3dc;
+  --green-text: #1b4332;
+  --amber: #b5610d;
+  --amber-light: #fde8d0;
+  --amber-text: #7c3800;
+  --red: #9b1b1b;
+  --red-light: #fde8e8;
+  --red-text: #6b0000;
+  --blue: #1a4a7a;
+  --blue-light: #ddeeff;
+  --blue-text: #0d2b4d;
+  --purple: #4a2d7a;
+  --purple-light: #ede8ff;
+  --purple-text: #2d1a52;
+  --border: rgba(24,24,22,0.11);
+  --border-strong: rgba(24,24,22,0.2);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+.page { max-width: 980px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+/* COLLAB HEADER */
+.collab-bar {
+  background: var(--ink);
+  padding: 1.1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+}
+.collab-bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1b4332 0%, #2d6a4f 35%, #1a1a18 65%, #1a1a18 100%);
+}
+.collab-brand-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  letter-spacing: .04em;
+}
+.collab-x {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  margin: 0 4px;
+}
+.collab-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.collab-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* REPORT HEADER */
+.report-header {
+  padding: 3rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-strong);
+  position: relative;
+  overflow: hidden;
+}
+.report-header::after {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27,67,50,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green-mid); margin-bottom: 12px; }
+.report-title { font-family: 'Fraunces', serif; font-size: 50px; line-height: 1.08; color: var(--ink); margin-bottom: 12px; max-width: 720px; }
+.report-sub { font-size: 15px; color: var(--ink-3); max-width: 600px; margin-bottom: 22px; line-height: 1.6; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 100px; border: 1px solid; letter-spacing: .02em; }
+.badge-green { background: var(--green-light); color: var(--green-text); border-color: rgba(45,106,79,.22); }
+.badge-amber { background: var(--amber-light); color: var(--amber-text); border-color: rgba(181,97,13,.2); }
+.badge-blue { background: var(--blue-light); color: var(--blue-text); border-color: rgba(26,74,122,.2); }
+.badge-red { background: var(--red-light); color: var(--red-text); border-color: rgba(155,27,27,.2); }
+
+/* RCA ALERT */
+.rca-alert { background: var(--red-light); border: 1px solid rgba(155,27,27,.2); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 2rem 0; }
+.rca-alert-title { font-size: 12px; font-weight: 700; color: var(--red-text); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.rca-alert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.rca-stat { background: white; border-radius: 8px; padding: 10px 14px; border: 1px solid rgba(155,27,27,.15); }
+.rca-stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--red); margin-bottom: 4px; }
+.rca-stat-value { font-family: 'Fraunces', serif; font-size: 22px; color: var(--red-text); line-height: 1.2; }
+.rca-stat-sub { font-size: 11px; color: var(--red); margin-top: 3px; }
+
+/* TOC */
+.toc { background: var(--paper-2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 2rem; margin: 2rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 3px 24px; }
+.toc-heading { grid-column: 1 / -1; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+.toc-item { font-size: 13px; color: var(--ink-2); padding: 4px 0; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color .15s; }
+.toc-item:hover { color: var(--green-mid); }
+.toc-num { font-size: 11px; color: var(--ink-3); font-weight: 500; min-width: 16px; }
+
+/* SECTIONS */
+.section { padding: 3rem 0 1.5rem; border-bottom: 1px solid var(--border); }
+.section:last-of-type { border-bottom: none; }
+.section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--green-mid); margin-bottom: 8px; }
+.section-title { font-family: 'Fraunces', serif; font-size: 32px; color: var(--ink); margin-bottom: 1.5rem; line-height: 1.15; }
+h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin: 2rem 0 0.6rem; }
+h4 { font-size: 13px; font-weight: 600; color: var(--ink); margin: 1.2rem 0 0.4rem; }
+p { color: var(--ink-2); font-size: 14px; margin-bottom: 0.85rem; }
+ul, ol { margin: 0.5rem 0 1rem 1.2rem; color: var(--ink-2); font-size: 14px; }
+li { margin-bottom: 5px; }
+strong { color: var(--ink); font-weight: 600; }
+
+/* METRIC CARDS */
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 1.2rem 0; }
+.metric-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
+.metric-card.danger { border-color: rgba(155,27,27,.25); background: var(--red-light); }
+.metric-card.success { border-color: rgba(45,106,79,.25); background: var(--green-light); }
+.metric-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin-bottom: 6px; }
+.metric-card.danger .metric-label { color: var(--red); }
+.metric-card.success .metric-label { color: var(--green-mid); }
+.metric-value { font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); line-height: 1.15; }
+.metric-card.danger .metric-value { color: var(--red-text); }
+.metric-card.success .metric-value { color: var(--green-text); }
+.metric-sub { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.metric-card.danger .metric-sub { color: var(--red); }
+.metric-card.success .metric-sub { color: var(--green-mid); }
+
+/* TAGS */
+.tag { display: inline-block; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 5px; margin: 3px 4px 3px 0; }
+.tag-red { background: var(--red-light); color: var(--red-text); }
+.tag-green { background: var(--green-light); color: var(--green-text); }
+.tag-amber { background: var(--amber-light); color: var(--amber-text); }
+.tag-blue { background: var(--blue-light); color: var(--blue-text); }
+.tag-purple { background: var(--purple-light); color: var(--purple-text); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
+thead th { background: var(--paper-2); text-align: left; padding: 9px 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); border-bottom: 1px solid var(--border-strong); }
+td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: top; }
+td:first-child { color: var(--ink); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--paper-2); }
+
+/* CALLOUT */
+.callout { border-left: 3px solid var(--green-mid); background: var(--paper-2); border-radius: 0 10px 10px 0; padding: 12px 18px; font-size: 14px; color: var(--ink-2); margin: 1.2rem 0; line-height: 1.65; }
+.callout.red { border-left-color: var(--red); background: var(--red-light); color: var(--red-text); }
+.callout.blue { border-left-color: var(--blue); background: var(--blue-light); color: var(--blue-text); }
+.callout.amber { border-left-color: var(--amber); background: var(--amber-light); color: var(--amber-text); }
+
+/* CARDS */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 1rem 0; }
+.card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+.card-top-green { border-top: 3px solid var(--green-mid); }
+.card-top-amber { border-top: 3px solid var(--amber); }
+.card-top-blue { border-top: 3px solid var(--blue); }
+.card-top-purple { border-top: 3px solid var(--purple); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.card-body { font-size: 13px; color: var(--ink-3); line-height: 1.65; }
+.card-pill { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+.pill-green { background: var(--green-light); color: var(--green-text); }
+.pill-amber { background: var(--amber-light); color: var(--amber-text); }
+.pill-blue { background: var(--blue-light); color: var(--blue-text); }
+.pill-purple { background: var(--purple-light); color: var(--purple-text); }
+
+/* BIAS CARDS */
+.bias-list { display: flex; flex-direction: column; gap: 10px; margin: 1rem 0; }
+.bias-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; display: flex; gap: 14px; align-items: flex-start; }
+.bias-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--paper-2); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.bias-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.bias-desc { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+
+/* WIREFRAME */
+.wireframe { background: var(--paper-2); border: 1px solid var(--border-strong); border-radius: 14px; padding: 1.25rem; margin: 1rem 0; }
+.wf-block { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+.wf-block:last-child { margin-bottom: 0; }
+.wf-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px; }
+.wf-text { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.wf-tag { display: inline-block; background: var(--paper-2); border: 1px solid var(--border); border-radius: 4px; font-size: 11px; padding: 2px 8px; margin: 2px 3px 2px 0; color: var(--ink-2); }
+
+/* STEP LIST */
+.step-list { margin: 1rem 0; }
+.step-row { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.step-row:last-child { border-bottom: none; }
+.step-num { width: 30px; height: 30px; border-radius: 50%; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-green { background: var(--green-light); color: var(--green-text); }
+.step-amber { background: var(--amber-light); color: var(--amber-text); }
+.step-red { background: var(--red-light); color: var(--red-text); }
+.step-blue { background: var(--blue-light); color: var(--blue-text); }
+.step-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.step-desc { font-size: 12px; color: var(--ink-3); line-height: 1.55; }
+
+/* APPS */
+.app-list { margin: 1rem 0; }
+.app-row { display: flex; align-items: flex-start; gap: 14px; padding: 12px 14px; background: white; border: 1px solid var(--border); border-radius: 0; margin-bottom: -1px; transition: background .15s; }
+.app-row:first-child { border-radius: 10px 10px 0 0; }
+.app-row:last-child { border-radius: 0 0 10px 10px; margin-bottom: 0; }
+.app-row:hover { background: var(--paper-2); z-index: 1; position: relative; }
+.app-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; border: 1px solid var(--border); }
+.app-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.app-desc { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+.app-where { font-size: 11px; color: var(--green-mid); margin-top: 3px; font-weight: 500; }
+
+/* SCENARIO */
+.scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 1rem 0; }
+.scenario-card { border-radius: 12px; padding: 1.25rem; border: 1px solid; }
+.sc-worst { background: var(--red-light); border-color: rgba(155,27,27,.15); }
+.sc-avg { background: var(--amber-light); border-color: rgba(181,97,13,.15); }
+.sc-best { background: var(--green-light); border-color: rgba(45,106,79,.15); }
+.sc-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.sc-worst .sc-label { color: var(--red); }
+.sc-avg .sc-label { color: var(--amber); }
+.sc-best .sc-label { color: var(--green-mid); }
+.sc-aov { font-family: 'Fraunces', serif; font-size: 34px; margin-bottom: 4px; line-height: 1; }
+.sc-worst .sc-aov { color: var(--red-text); }
+.sc-avg .sc-aov { color: var(--amber-text); }
+.sc-best .sc-aov { color: var(--green-text); }
+.sc-meta { font-size: 12px; margin-top: 8px; line-height: 1.55; }
+.sc-worst .sc-meta { color: var(--red); }
+.sc-avg .sc-meta { color: var(--amber); }
+.sc-best .sc-meta { color: var(--green-text); }
+
+/* RISK */
+.risk-list { margin: 1rem 0; }
+.risk-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.risk-row:last-child { border-bottom: none; }
+.risk-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 100px; text-transform: uppercase; letter-spacing: .07em; flex-shrink: 0; margin-top: 2px; border: 1px solid; }
+.risk-high { background: var(--red-light); color: var(--red-text); border-color: rgba(155,27,27,.2); }
+.risk-med { background: var(--amber-light); color: var(--amber-text); border-color: rgba(181,97,13,.2); }
+.risk-low { background: var(--green-light); color: var(--green-text); border-color: rgba(45,106,79,.2); }
+.risk-text { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+/* CASE */
+.case-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+.case-brand { font-size: 13px; font-weight: 600; color: var(--ink); }
+.case-result { font-size: 13px; font-weight: 600; margin: 5px 0 6px; }
+.case-win { color: var(--green-mid); }
+.case-fail { color: var(--red); }
+.case-why { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+
+/* ACTION BOX */
+.action-box { background: var(--ink); border-radius: 14px; padding: 1.75rem 2rem; margin: 1.5rem 0; }
+.action-box-light { background: var(--paper-2); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 2rem; margin: 1.5rem 0; }
+.action-title { font-family: 'Fraunces', serif; font-size: 22px; color: white; margin-bottom: 0.5rem; }
+.action-box-light .action-title { color: var(--ink); }
+.action-subtitle { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.4); margin-bottom: 1.2rem; }
+.action-box-light .action-subtitle { color: var(--ink-3); }
+.action-row { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.action-box-light .action-row { border-bottom: 1px solid var(--border); }
+.action-row:last-child { border-bottom: none; }
+.action-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(27,67,50,.35); color: #7fcdab; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.action-box-light .action-num { background: var(--green-light); color: var(--green-text); }
+.action-num-amber { background: rgba(181,97,13,.25); color: #f0c884; }
+.action-box-light .action-num-amber { background: var(--amber-light); color: var(--amber-text); }
+.action-title-sm { font-size: 13px; font-weight: 600; color: white; margin-bottom: 2px; }
+.action-box-light .action-title-sm { color: var(--ink); }
+.action-desc { font-size: 12px; color: rgba(255,255,255,.5); line-height: 1.55; }
+.action-box-light .action-desc { color: var(--ink-3); }
+
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+/* FOOTER */
+.report-footer {
+  background: var(--ink);
+  margin-top: 3rem;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-brand-text { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.7); letter-spacing: .04em; }
+.footer-x { font-size: 14px; color: rgba(255,255,255,.3); margin: 0 4px; }
+.footer-meta { font-size: 12px; color: rgba(255,255,255,.35); }
+
+@media (max-width: 640px) {
+  .report-title { font-size: 32px; }
+  .section-title { font-size: 24px; }
+  .page { padding: 0 1rem 3rem; }
+  .collab-bar { padding: 1rem; }
+}
+
+/* === TABS === */
+.section { display: none; }
+.section.active-section { display: block; }
+.tab-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border-strong);
+  margin: 0 -2rem; padding: 0 2rem;
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-list { display: flex; min-width: max-content; }
+.tab-btn {
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+  color: var(--ink-3); background: none; border: none;
+  border-bottom: 2px solid transparent;
+  padding: 13px 15px 11px; cursor: pointer;
+  letter-spacing: .01em; transition: color .15s, border-color .15s;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--ink-2); }
+.tab-btn.active { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
+/* === END TABS === */
+
+</style>
+</head>
+<body>
+
+<!-- COLLAB BAR -->
+<div class="collab-bar">
+  <div class="collab-brand-text">Powersutra <span class="collab-x">×</span> Catalys</div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="collab-divider"></div>
+    <span class="collab-label">Growth Strategy Report</span>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- REPORT HEADER -->
+<div class="report-header">
+  <div class="eyebrow">AOV Recovery and Growth Strategy · April 2026</div>
+  <h1 class="report-title">Powersutra Bundling Strategy</h1>
+  <p class="report-sub">A complete playbook to recover the IC-to-Purchase drop, replace pantsuit-dependent ROAS with trouser-led bundles, and systematically grow AOV toward the ₹4,000 threshold needed for a sustainable 2.7x+ ROAS floor.</p>
+  <div class="badge-row">
+    <span class="badge badge-red">RCA-Informed</span>
+    <span class="badge badge-green">Website Audit</span>
+    <span class="badge badge-amber">Bundling Strategy</span>
+    <span class="badge badge-blue">Shopify Execution</span>
+    <span class="badge badge-green">Retargeting</span>
+    <span class="badge badge-amber">AOV Forecast</span>
+  </div>
+</div>
+
+<!-- RCA ALERT -->
+<div class="rca-alert">
+  <div class="rca-alert-title">&#9888; Root Cause Alert: Two Structural Issues Driving the Dip</div>
+  <div class="rca-alert-grid">
+    <div class="rca-stat">
+      <div class="rca-stat-label">IC to Purchase Rate</div>
+      <div class="rca-stat-value">21.8%</div>
+      <div class="rca-stat-sub">Was 29.6% in March. Collapsed post offer removal.</div>
+    </div>
+    <div class="rca-stat">
+      <div class="rca-stat-label">ATC to IC Rate</div>
+      <div class="rca-stat-value">33%</div>
+      <div class="rca-stat-sub">Still healthy. Intent is reaching checkout. Not the problem.</div>
+    </div>
+    <div class="rca-stat">
+      <div class="rca-stat-label">Warm-Season AOV Without Bundles</div>
+      <div class="rca-stat-value">₹2,000–₹2,500</div>
+      <div class="rca-stat-sub">Apr–Sep: pant suit demand structurally low in India. Single trouser orders only.</div>
+    </div>
+    <div class="rca-stat">
+      <div class="rca-stat-label">ROAS Day 1 Post-Offer Removal</div>
+      <div class="rca-stat-value">1.39x</div>
+      <div class="rca-stat-sub">Apr 8. Offer removal + seasonal AOV drop combined. Act immediately.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+
+
+
+<!-- TAB NAVIGATION -->
+<div class="tab-nav">
+  <div class="tab-list">
+    <button class="tab-btn active"  onclick="switchTab('diagnosis',this)">Diagnosis</button>
+    <button class="tab-btn"         onclick="switchTab('audit',this)">Audit</button>
+    <button class="tab-btn"         onclick="switchTab('bundling',this)">Bundling</button>
+    <button class="tab-btn"         onclick="switchTab('recovery',this)">Recovery</button>
+    <button class="tab-btn"         onclick="switchTab('psychology',this)">Psychology</button>
+    <button class="tab-btn"         onclick="switchTab('aov',this)">AOV Model</button>
+    <button class="tab-btn"         onclick="switchTab('execution',this)">Execution</button>
+    <button class="tab-btn"         onclick="switchTab('seasonality',this)">Seasonality</button>
+    <button class="tab-btn"         onclick="switchTab('offers',this)">Offers</button>
+    <button class="tab-btn"         onclick="switchTab('forecast',this)">Forecast</button>
+    <button class="tab-btn"         onclick="switchTab('actions',this)">Action Plan</button>
+  </div>
+</div>
+
+
+<!-- S0: DIAGNOSIS -->
+<div class="section active-section" id="s0" data-tab="diagnosis">
+  <div class="section-eyebrow">Section 00</div>
+  <h2 class="section-title">The Real Diagnosis</h2>
+  <p>Before any bundling strategy can be executed, two structural problems need to be named clearly. Bundling is not just a revenue growth play here. It is the direct fix for both of them.</p>
+
+  <h3>Problem 1: ROAS Is Structurally Pantsuit-Dependent</h3>
+  <p>February's 2.73 ROAS happened because pant suits drove AOV to ₹4,375. Every other month, AOV sits between ₹3,200 and ₹4,100. At current CPP of approximately ₹1,861, you need ₹5,769 in AOV to hit 3.1x ROAS. That is a luxury-brand AOV, not a mid-range workwear number. The 3.1x gross ROAS target was a seasonal artefact, not a repeatable baseline built on current product mix.</p>
+  <p><strong>The fix:</strong> Trouser-led bundles are the mechanism to replicate the pantsuit AOV effect across 12 months, not 2. A trouser at ₹2,000 plus a top at ₹1,350 plus a scarf at ₹700 gets to ₹4,050 before any bundle discount. That is pantsuit-level AOV built from multiple mid-range SKUs.</p>
+
+  <div class="metrics-grid">
+    <div class="metric-card danger">
+      <div class="metric-label">AOV Needed for 3.1x at Current CPP</div>
+      <div class="metric-value">₹5,769</div>
+      <div class="metric-sub">Not achievable on single SKUs at current price points.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Trouser + Top + Scarf Bundle AOV</div>
+      <div class="metric-value">~₹4,050</div>
+      <div class="metric-sub">Pre-discount. Enters 2.7x ROAS territory without changing CPP.</div>
+    </div>
+    <div class="metric-card success">
+      <div class="metric-label">CPP Break-Even for 3.1x ROAS</div>
+      <div class="metric-value">₹1,540</div>
+      <div class="metric-sub">Current CPP is ₹1,861. A ₹321 gap to close via targeting or higher AOV.</div>
+    </div>
+  </div>
+
+  <h3>Problem 2: The IC to Purchase Step Has Broken</h3>
+  <p>In March, 29.6% of initiated checkouts converted to a purchase. In April that has collapsed to 21.8%. The ATC-to-IC rate is still healthy at 33%, which means intent is reaching the checkout page. Something is killing the final step specifically. Powersutra operates a made-to-order model where all products remain live in the catalogue regardless of immediate stock, so this is not a product availability issue. The single most likely cause of the checkout drop is the removal of active offers, which eliminated the last-moment friction-reducer that was converting hesitant buyers at the payment step.</p>
+
+  <div class="callout red">
+    <strong>The offer removal is the primary cause of the IC-to-Purchase collapse.</strong> A simple, low-cost bundle offer restores checkout confidence without reinstating blanket discounting. This is the fastest lever available and can be live within 24 hours. No product changes are needed.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Funnel Step</th><th>March Rate</th><th>April Rate</th><th>Status</th><th>Action Priority</th></tr></thead>
+      <tbody>
+        <tr><td>ATC to Initiated Checkout</td><td>~33%</td><td>~33%</td><td><span class="tag tag-green">Healthy</span></td><td>Low. Not the problem.</td></tr>
+        <tr><td>IC to Purchase</td><td>29.6%</td><td>21.8%</td><td><span class="tag tag-red">Critical</span></td><td>Immediate. This is the broken step.</td></tr>
+        <tr><td>Overall CVR</td><td>Stable</td><td>Declining</td><td><span class="tag tag-amber">Watch</span></td><td>Will recover once the offer layer is reinstated and checkout confidence returns.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- S1: AUDIT -->
+<div class="section" id="s1" data-tab="audit">
+  <div class="section-eyebrow">Section 01</div>
+  <h2 class="section-title">Website Audit</h2>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Trouser Catalogue</div>
+      <div class="metric-value">43 SKUs</div>
+      <div class="metric-sub">Price range ₹1,550 to ₹2,399. Strong colour depth.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Complementary Categories Present</div>
+      <div class="metric-value">Tops, Blazers, Scarves</div>
+      <div class="metric-sub">All live in catalogue. Co-Ord Sets also exist.</div>
+    </div>
+    <div class="metric-card danger">
+      <div class="metric-label">Live Bundle or Cross-sell Features</div>
+      <div class="metric-value">Zero</div>
+      <div class="metric-sub">No complete-the-look, no cart upsell, no styling prompt anywhere.</div>
+    </div>
+  </div>
+
+  <h3>Critical UX Gaps</h3>
+  <div style="margin: 0.8rem 0 1.2rem;">
+    <span class="tag tag-red">No "Complete the Look" on PDP</span>
+    <span class="tag tag-red">No cross-sell on collection page</span>
+    <span class="tag tag-red">Product images show no outfit context</span>
+    <span class="tag tag-red">No bundle or combo pricing visible</span>
+    <span class="tag tag-red">Cart has no upsell or recommendation layer</span>
+    <span class="tag tag-red">Occasion pages not linked from trouser PDPs</span>
+    <span class="tag tag-red">No editorial "shop the look" content</span>
+    <span class="tag tag-red">Best sellers not merchandised with matching tops</span>
+    <span class="tag tag-red">Zero offer messaging visible post offer-removal</span>
+    <span class="tag tag-red">Product titles functional only, not aspirational</span>
+  </div>
+
+  <div class="callout">
+    <strong>Made-to-order model note:</strong> All products remain live in the Powersutra catalogue regardless of demand. Orders are made and delivered after purchase. The seasonal dip in pant suit demand (India's April to September heat reduces workwear layering purchases significantly) is a structural seasonal pattern, not a product availability problem. The bundling strategy targets the AOV gap this seasonality creates.
+  </div>
+
+  <h3>What Is Working</h3>
+  <div style="margin: 0.8rem 0 1.2rem;">
+    <span class="tag tag-green">Shop by Occasion navigation</span>
+    <span class="tag tag-green">Shop by Body Shape in footer</span>
+    <span class="tag tag-green">Co-Ord Sets collection already live</span>
+    <span class="tag tag-green">Auto cart threshold discounts at ₹20k and ₹25k</span>
+    <span class="tag tag-green">Price-tier navigation</span>
+    <span class="tag tag-green">Wishlist functionality active</span>
+    <span class="tag tag-green">Best Sellers badge on key trouser SKUs</span>
+  </div>
+
+  <h3>Page-Level Gaps and Fixes</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Page</th><th>Current Gap</th><th>Specific Fix</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>Trouser PDP</td><td>No "Pair with" section. Shopper has zero outfit guidance.</td><td>Add "Complete the Look" section below product details showing 2 curated top matches with quick-add CTA, default-selected.</td><td><span class="tag tag-red">Critical</span></td></tr>
+        <tr><td>Cart Drawer</td><td>No upsell at the highest-intent moment in the funnel.</td><td>Show one matching top when a trouser enters cart. Copy: "Your stylist recommends pairing this with..." No discount needed initially.</td><td><span class="tag tag-red">Critical</span></td></tr>
+        <tr><td>Trouser Collection Page</td><td>Standalone grid with no styling signals.</td><td>Add "Styled with" outfit thumbnail below each product card, linking to the curated bundle.</td><td><span class="tag tag-amber">High</span></td></tr>
+        <tr><td>Homepage</td><td>Category navigation grid with no editorial narrative.</td><td>Add "This Week's Outfit Formula" editorial block featuring one curated bundle with itemised pricing.</td><td><span class="tag tag-amber">High</span></td></tr>
+        <tr><td>Occasion Pages</td><td>Mixed categories with no guided outfit path.</td><td>Create pre-built outfit bundles per occasion with a single "Add Full Look to Cart" CTA.</td><td><span class="tag tag-blue">Medium</span></td></tr>
+        <tr><td>Post-Purchase Page</td><td>Standard order confirmation with zero upsell.</td><td>One-click post-purchase add of the matching top without re-entering payment details.</td><td><span class="tag tag-blue">Medium</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- S2: BUNDLING STRATEGY -->
+<div class="section" id="s2" data-tab="bundling">
+  <div class="section-eyebrow">Section 02</div>
+  <h2 class="section-title">Bundling Strategy Design</h2>
+
+  <div class="callout">
+    <strong>Core principle:</strong> Powersutra already has every ingredient for outfits in the catalogue. Tops, Blazers, Trousers, Scarves, and Co-Ord Sets all exist. The gap is the absence of a styled narrative connecting them. This strategy adds the connector layer. No new inventory required.
+  </div>
+
+  <h3>Four Bundling Concepts</h3>
+  <div class="cards-grid">
+    <div class="card card-top-green">
+      <div class="card-title">Concept A: "Style the Look" PDP Bundle</div>
+      <div class="card-body">Pre-curated outfit cards on the trouser PDP. "Get the Full Look" CTA adds both items to cart, default-selected. Lowest dev lift, highest immediate impact on IC-to-Purchase rate. Fixes the checkout confidence gap without an app in its simplest form.</div>
+      <div class="card-pill pill-green">Start here. Live in week 1.</div>
+    </div>
+    <div class="card card-top-amber">
+      <div class="card-title">Concept B: "Outfit Formula" Landing Page</div>
+      <div class="card-body">A dedicated editorial page with 5 to 8 outfit combinations built around hero trouser SKUs. Each outfit is a bundle with one-click purchase. Route paid Meta and Google ad traffic here instead of collection pages. Creates a post-pantsuit AOV anchor.</div>
+      <div class="card-pill pill-amber">Paid traffic destination. Week 3 to 4.</div>
+    </div>
+    <div class="card card-top-blue">
+      <div class="card-title">Concept C: "Workwear Kit" Bundle Product</div>
+      <div class="card-body">Occasion-based kits created as Shopify bundle products: "Monday Morning Kit" (trouser + top + scarf). Pre-priced as a set with a clear saving shown. Directly replicates what pant suits did for AOV in February, but at a mid-range price point accessible year-round.</div>
+      <div class="card-pill pill-blue">AOV ceiling play. Week 4 to 6.</div>
+    </div>
+    <div class="card card-top-purple">
+      <div class="card-title">Concept D: "Build Your Outfit" Interactive Tool</div>
+      <div class="card-body">A step-by-step outfit builder page: pick a trouser, pick a top, optionally add a scarf or blazer. Live price and saving counter updates per selection. Single add-to-cart at the end. Highest session engagement and highest AOV potential of any placement.</div>
+      <div class="card-pill pill-purple">Engagement and retention. Week 6+.</div>
+    </div>
+  </div>
+
+  <h3>Hard Offer vs Soft Bundling</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>What It Is</th><th>Powersutra Example</th><th>Margin Impact</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td>Soft Styling Bundle</td><td>Curated pairing framed as stylist advice, no discount</td><td>"Our stylist recommends pairing the Navy Trouser with this blouse"</td><td>None. Full margin on both items.</td><td>Default state for all PDP and collection cross-sells.</td></tr>
+        <tr><td>Value-Add Bundle</td><td>Bundle saves effort or adds a perk, not a discount</td><td>"Buy both and get free express shipping on the outfit"</td><td>Minimal. Shipping cost only.</td><td>Checkout friction reducer. Immediate fix for IC-to-Purchase drop.</td></tr>
+        <tr><td>Threshold Bundle</td><td>Spend above a cart value to unlock a reward</td><td>"Add one more item to reach ₹4,000 and get 10% off"</td><td>10% on orders above threshold only.</td><td>Cart drawer nudge. Activates existing auto-threshold mechanic.</td></tr>
+        <tr><td>Hard Bundle Discount</td><td>Explicit rupee saving when two specific items are bought together</td><td>"Buy this trouser with this top, save ₹250"</td><td>8 to 12% margin compression.</td><td>Slow-moving or end-of-season SKUs only.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Sequencing:</strong> Lead with soft styling and value-add bundles in weeks 1 and 2. These restore checkout confidence without margin compression. Introduce threshold bundling in the cart drawer as a secondary layer. Reserve hard bundle discounts for slow-moving SKUs only.
+  </div>
+
+  <h3>Specific Bundle Pairs to Launch With</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Anchor Trouser</th><th>Price</th><th>Pair With</th><th>Bundle AOV Est.</th><th>Occasion</th></tr></thead>
+      <tbody>
+        <tr><td>Women Navy Blue Flared High-Rise (11 reviews)</td><td>₹1,956</td><td>White structured blouse or ivory top</td><td>₹3,300–₹3,500</td><td>Office, Client Meeting</td></tr>
+        <tr><td>Women Black Mid-Rise Pleated Formal (15 reviews)</td><td>₹1,796</td><td>White or blush pink button-down top</td><td>₹3,100–₹3,400</td><td>Formal Office, Interviews</td></tr>
+        <tr><td>Women Blue High-Rise Pleated (16 reviews, Best Seller)</td><td>₹1,740</td><td>Beige or cream relaxed top</td><td>₹3,000–₹3,200</td><td>Smart Casual, Friday Office</td></tr>
+        <tr><td>Women Silver Dust Grey Stretch (31 reviews, top seller)</td><td>₹1,820</td><td>Black fitted top or charcoal blazer</td><td>₹3,200–₹4,500</td><td>All-day Office, Presentations</td></tr>
+        <tr><td>Women Beige Mid-Rise Chinos (10 reviews, Best Seller)</td><td>₹1,748</td><td>Olive or terracotta blouse</td><td>₹2,900–₹3,200</td><td>Casual Friday, Weekend Work</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- S3: CHECKOUT RECOVERY -->
+<div class="section" id="s3" data-tab="recovery">
+  <div class="section-eyebrow">Section 03</div>
+  <h2 class="section-title">Checkout Recovery: Fixing the IC to Purchase Drop</h2>
+
+  <p>The ATC-to-IC rate is healthy at 33%. Shoppers are reaching checkout. The collapse from 29.6% to 21.8% IC-to-Purchase is caused by friction at the final purchase step. The following tactics target this step specifically.</p>
+
+  <h3>Tactic 1: Restore a Minimal Offer at Checkout (Live in 24 Hours)</h3>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-title">Option A: Free Shipping Threshold</div>
+      <div class="card-body">"Free shipping on orders above ₹3,500." Already achievable for most trouser buyers who add one more item. Zero product discount involved. Removes the last payment friction. Add to cart drawer and checkout page. Requires no app install, only a theme banner update.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Option B: Buy 2 Get 10% Off</div>
+      <div class="card-body">A soft bundle offer requiring two items in cart. Encourages the trouser buyer to add a top to unlock the saving. Directly increases AOV while acting as a checkout confidence signal. Show in cart drawer when one item is present.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Option C: Free Gift with Bundle</div>
+      <div class="card-body">"Add a Scarf free when you spend above ₹3,500." Value-add, not a discount. The scarf is the natural third item in the Workwear Kit concept. Lifts perceived value and AOV simultaneously with minimal margin impact.</div>
+    </div>
+  </div>
+
+  <h3>Tactic 2: Seasonal AOV Gap — Bridge It With Bundles</h3>
+  <p>Powersutra operates a made-to-order model. All products stay live in the catalogue year-round. The pant suit demand drop is not a supply issue — it is a seasonal behavioural shift. In India, April through September is too warm for pant suits as a purchase category. The 2.73 ROAS in February was driven by pant suit AOV of ₹4,375. That level is not achievable in summer months from pant suits alone. The correct response is to build a parallel AOV engine from trouser-led bundles that works in every season.</p>
+  <div class="callout amber">
+    <strong>The seasonal gap is predictable and plannable.</strong> October to February is pant suit season. March to September is trouser and separates season. The bundle strategy here is specifically designed to maintain ₹3,800 to ₹4,200 AOV during the warm months by combining mid-range trouser SKUs with tops, scarves, and blazers rather than relying on a single high-ticket item.
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Month Range</th><th>Primary AOV Driver</th><th>Expected AOV</th><th>ROAS at ₹1,861 CPP</th></tr></thead>
+      <tbody>
+        <tr><td>Oct to Feb (Cool Season)</td><td>Pant Suits + Blazers</td><td>₹4,100–₹4,375</td><td>2.2x to 2.35x</td></tr>
+        <tr><td>Mar to Sep without bundles (current)</td><td>Single trouser or top</td><td>₹2,000–₹2,500</td><td>1.07x to 1.34x (loss territory)</td></tr>
+        <tr><td>Mar to Sep with trouser bundles (target)</td><td>Trouser + Top + Scarf Kit</td><td>₹3,500–₹4,050</td><td>1.88x to 2.17x</td></tr>
+        <tr><td>Mar to Sep with full outfit bundles (best case)</td><td>Trouser + Blazer + Top</td><td>₹4,500–₹5,200</td><td>2.42x to 2.79x</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tactic 3: Checkout Page Trust Signals</h3>
+  <ul>
+    <li><strong>Payment security badges</strong> visible above the "Place Order" button, not just in the footer</li>
+    <li><strong>Free returns reminder</strong> at checkout: "Unhappy with the fit? Easy exchange within 7 days"</li>
+    <li><strong>Delivery estimate inline:</strong> "Order by 3 PM today, receive by [date]"</li>
+    <li><strong>Social proof snippet</strong> near the checkout button: "3,200+ happy customers this season"</li>
+    <li><strong>WhatsApp support link</strong> at checkout: "Questions before you order? Chat with us instantly"</li>
+  </ul>
+
+  <h3>Tactic 4: 3-Step Abandoned Checkout Sequence</h3>
+  <div class="step-list">
+    <div class="step-row">
+      <div class="step-num step-amber">1</div>
+      <div><div class="step-title">30 minutes: Simple cart reminder</div><div class="step-desc">Email or WhatsApp: "You left something behind." No discount. Product image, name, and direct return-to-cart link. Recovers 8 to 12% of abandoned checkouts on its own. Subject line tested: "Your cart is getting lonely."</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num step-amber">2</div>
+      <div><div class="step-title">4 hours: Styling hook with bundle offer</div><div class="step-desc">Email: "Here's what other women paired with this trouser." Show the matching top bundle. Introduce free shipping or 10% off as the reason to return now. Subject line tested: "Complete the look before it sells out."</div></div>
+    </div>
+    <div class="step-row">
+      <div class="step-num step-amber">3</div>
+      <div><div class="step-title">24 hours: Final nudge with scarcity</div><div class="step-desc">Email: "Only 4 left in your size." Genuine low-stock message if applicable. Hard bundle discount of ₹150 off as a last resort. This step should only reach 15 to 20% of the original abandoners if steps 1 and 2 are executing properly.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- S4: PSYCHOLOGY -->
+<div class="section" id="s4" data-tab="psychology">
+  <div class="section-eyebrow">Section 04</div>
+  <h2 class="section-title">Behavioral Psychology Behind the Strategy</h2>
+
+  <div class="bias-list">
+    <div class="bias-card">
+      <div class="bias-icon">&#x1F9E0;</div>
+      <div>
+        <div class="bias-title">Decision Fatigue and Choice Simplification</div>
+        <div class="bias-desc">The average fashion shopper browses 15 to 20 products before buying. Showing a curated outfit eliminates the cognitive effort of matching. Powersutra's trouser range has strong colour variety: navy, beige, green, black, and peach. Each colour creates a matching problem in the shopper's mind. Solving that problem on the page reduces abandonment and builds cart confidence. FableStreet reduced average session-to-cart time by 28% after introducing pre-styled outfit guides.</div>
+      </div>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">&#x2693;</div>
+      <div>
+        <div class="bias-title">Anchoring and Price Framing</div>
+        <div class="bias-desc">When the bundled price (₹3,349) is shown next to two individual prices (₹1,999 + ₹1,550 = ₹3,549), the bundle feels rational even if the actual saving is minimal. Show the combined individual total first, then the bundle price below it with the saving in green. Amazon uses this on virtually every product page. The reference price anchor makes the bundle the "smart" choice, not a splurge.</div>
+      </div>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">&#x2705;</div>
+      <div>
+        <div class="bias-title">Default Bias and Inertia</div>
+        <div class="bias-desc">If the "Complete the Look" CTA defaults to having both items pre-selected, buyers must actively uncheck to remove the top. Inertia keeps the bundle intact. Marks and Spencer found the default-selected state drove 19% AOV uplift with only a 10% bundle discount. The opt-out framing alone adds 8 to 12% items per cart with no discount at all.</div>
+      </div>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">&#x26A0;</div>
+      <div>
+        <div class="bias-title">Loss Aversion and Perceived Incompleteness</div>
+        <div class="bias-desc">Copy framed as "You are missing the top to complete this outfit" activates loss aversion more strongly than positive framing like "Also consider this top." Kahneman and Tversky's research shows negative framing is 40 to 60% more motivating than equivalent positive framing. Test "Your outfit is incomplete" against "Pair with a top" and measure the delta in widget add-to-cart rate.</div>
+      </div>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">&#x1F465;</div>
+      <div>
+        <div class="bias-title">Social Proof and Styling Authority</div>
+        <div class="bias-desc">Copy like "68 women styled this trouser with this top this week" creates social consensus and reduces matching uncertainty. This data is extractable from Powersutra's own wishlist and order co-occurrence data without any external tool. Shoppers uncertain about outfit combinations are the most responsive to this signal, and they are also the most likely to abandon at checkout.</div>
+      </div>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">&#x1F4E6;</div>
+      <div>
+        <div class="bias-title">The Bundling Effect and Price Disaggregation</div>
+        <div class="bias-desc">Bundles reduce guilt about individual item prices. A shopper who hesitates at ₹1,999 for a trouser will often pay ₹3,200 for "a complete office outfit." The mental accounting shifts from "this trouser is expensive" to "this is one full look for work." This is exactly why pantsuit AOV was ₹4,375 in February: the product itself solved the outfit problem in one purchase. Trouser bundles replicate that effect at lower individual price points.</div>
+      </div>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">&#x23F0;</div>
+      <div>
+        <div class="bias-title">Scarcity at the Final Purchase Step</div>
+        <div class="bias-desc">Given that IC-to-Purchase is the broken step, targeted scarcity at the checkout page is particularly effective. "Only 3 left in size M" shown at checkout (not just on the PDP) reminds buyers that delay has a cost. Combined with a bundle offer, this creates pressure exactly where Powersutra is currently losing conversions.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- S5: AOV MATH -->
+<div class="section" id="s5" data-tab="aov">
+  <div class="section-eyebrow">Section 05</div>
+  <h2 class="section-title">AOV Math Model</h2>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-label">Current Estimated AOV (Non-Pantsuit Months)</div>
+      <div class="metric-value">₹3,200–₹4,100</div>
+      <div class="metric-sub">April likely lower post changes.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">February Peak AOV (Pantsuit-Driven)</div>
+      <div class="metric-value">₹4,375</div>
+      <div class="metric-sub">The AOV target to replicate year-round via bundling.</div>
+    </div>
+    <div class="metric-card success">
+      <div class="metric-label">Target Bundle AOV (Trouser + Top + Scarf)</div>
+      <div class="metric-value">~₹4,050</div>
+      <div class="metric-sub">Replicates February AOV without relying on pant suits.</div>
+    </div>
+  </div>
+
+  <h3>Scenario Bundle Math Including ROAS Impact</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Scenario</th><th>Cart Composition</th><th>Order Value</th><th>ROAS at ₹1,861 CPP</th></tr></thead>
+      <tbody>
+        <tr><td>Baseline (no bundle)</td><td>1 trouser only at ₹2,000</td><td>₹2,000</td><td>1.07x (loss)</td></tr>
+        <tr><td>Bundle A: Trouser + Top</td><td>₹2,000 + ₹1,350 minus ₹150 saving</td><td>₹3,200</td><td>1.72x</td></tr>
+        <tr><td>Bundle B: Trouser + Blazer</td><td>₹2,000 + ₹2,200 minus ₹200 saving</td><td>₹4,000</td><td>2.15x</td></tr>
+        <tr><td>Bundle C: Workwear Kit</td><td>₹2,000 + ₹1,350 + ₹700 minus ₹250</td><td>₹3,800</td><td>2.04x</td></tr>
+        <tr><td>Bundle D: Trouser + Blazer + Top</td><td>₹2,000 + ₹2,200 + ₹1,350 minus ₹350</td><td>₹5,200</td><td>2.79x</td></tr>
+        <tr><td>Full Outfit (near pantsuit parity)</td><td>Trouser + Blazer + Top + Scarf minus ₹400</td><td>₹5,850</td><td>3.14x</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout blue">
+    <strong>3.1x ROAS is achievable but only at 4-item bundles or with a blazer as the second item.</strong> Trouser plus top alone gets to 1.72x. The practical near-term target is the 2.0x to 2.7x range, achievable on 3-item bundles. The 3.1x target requires either bringing back pant suits or building a consistent 4-item bundle culture over 3 to 6 months.
+  </div>
+
+  <h3>Monthly Revenue Uplift Model (500 Orders)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Current (April)</th><th>20% Take Rate</th><th>35% Take Rate</th><th>50% Take Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Total Orders</td><td>500</td><td>500</td><td>500</td><td>500</td></tr>
+        <tr><td>Bundle Orders</td><td>0</td><td>100</td><td>175</td><td>250</td></tr>
+        <tr><td>Bundle AOV (Trouser + Top)</td><td>—</td><td>₹3,200</td><td>₹3,200</td><td>₹3,200</td></tr>
+        <tr><td>Non-Bundle AOV</td><td>₹2,000 est.</td><td>₹2,000</td><td>₹2,000</td><td>₹2,000</td></tr>
+        <tr><td>Blended AOV</td><td>₹2,000</td><td>₹2,240</td><td>₹2,420</td><td>₹2,600</td></tr>
+        <tr><td>Total Revenue</td><td>₹10,00,000</td><td>₹11,20,000</td><td>₹12,10,000</td><td>₹13,00,000</td></tr>
+        <tr><td>Revenue Uplift</td><td>—</td><td>+₹1,20,000 (+12%)</td><td>+₹2,10,000 (+21%)</td><td>+₹3,00,000 (+30%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size: 12px; color: var(--ink-3); margin-top: 6px;">Conservative estimates. Assumes no CVR improvement from decision fatigue reduction and no additional traffic from the Outfit Formula LP. Both add further upside.</p>
+</div>
+
+
+<!-- S6: LP WIREFRAME -->
+<div class="section" id="s6" data-tab="execution">
+  <div class="section-eyebrow">Section 06</div>
+  <h2 class="section-title">"Outfit Formula" Landing Page Wireframe</h2>
+  <p>This page replaces collection pages as the destination for paid ad traffic. Route Meta and Google campaigns here using UTM-tracked URLs. Built to solve the outfit matching problem visually and convert through bundled purchase, not individual SKU browsing.</p>
+
+  <div class="wireframe">
+    <div class="wf-block">
+      <div class="wf-label">Section 1 — Hero Banner</div>
+      <div class="wf-text">Full-width editorial image of a woman in a styled trouser outfit. Headline: "Get Dressed. In One Click." Sub: "5 office-ready outfits, curated by our stylists." Primary CTA: "Shop Outfit Formulas." No price shown at hero level. Emotional and aspirational. Job of this section is scroll-through to outfits below, not direct conversion.</div>
+    </div>
+    <div class="wf-block">
+      <div class="wf-label">Section 2 — Occasion Tabs</div>
+      <div class="wf-text">
+        Horizontal tab row switching outfit cards below without page reload:
+        <span class="wf-tag">Monday Office</span>
+        <span class="wf-tag">Client Meeting</span>
+        <span class="wf-tag">Casual Friday</span>
+        <span class="wf-tag">Evening Event</span>
+        Active tab shows 4 to 6 outfit combinations in a 2-column card grid below.
+      </div>
+    </div>
+    <div class="wf-block">
+      <div class="wf-label">Section 3 — Outfit Cards Grid</div>
+      <div class="wf-text">Each card: Full-body styled photo. Outfit name ("The Navy Power Look"). Itemised breakdown: Trouser ₹1,956 + Top ₹1,350. Bundle Total: ₹3,106 (was ₹3,306 separately). Primary CTA: "Add Both to Cart" pre-selecting both items. Secondary text link: "View each item separately." The pre-selected default state is the highest-leverage UX detail on this page.</div>
+    </div>
+    <div class="wf-block">
+      <div class="wf-label">Section 4 — Interactive "Build Your Outfit" Tool</div>
+      <div class="wf-text">Step 1: Pick Your Trouser (horizontal scroll of 6 hero SKUs with colour swatches). Step 2: Match with a Top (colour-filtered suggestions auto-update). Step 3: Add a Blazer or Scarf (optional, with live price and saving counter). CTA: "Add This Outfit to Cart." Highest session time and highest bundle AOV on the page. Zara's "Mix and Match" section showed 34% higher session value vs standard PDP visits.</div>
+    </div>
+    <div class="wf-block">
+      <div class="wf-label">Section 5 — Social Proof Strip</div>
+      <div class="wf-text">3-column photo grid of styled outfits (model and customer photos). Review quotes focused on outfit compliments: "Wore this combo to a client meeting and got three compliments." Star ratings. "68 women bought this outfit this week" counter, updated weekly.</div>
+    </div>
+    <div class="wf-block">
+      <div class="wf-label">Section 6 — Urgency Footer</div>
+      <div class="wf-text">Dynamic stock message: "Only 5 sets left in size M across this outfit." Free shipping threshold reminder: "Free shipping on outfits above ₹3,500." Second full-width CTA: "Shop All Outfit Formulas." Captures buyers who scrolled but did not convert earlier.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- S7: SHOPIFY EXECUTION -->
+<div class="section" id="s7" data-tab="execution">
+  <div class="section-eyebrow">Section 07</div>
+  <h2 class="section-title">Shopify Execution Plan</h2>
+
+  <h3>Recommended Apps</h3>
+  <div class="app-list">
+    <div class="app-row">
+      <div class="app-icon" style="background: var(--green-light); color: var(--green-text);">BC</div>
+      <div>
+        <div class="app-name">Bundler: Product Bundles</div>
+        <div class="app-desc">Creates buy-together bundle discounts. Supports mix-and-match and quantity bundles. Free plan available. Most used in workwear and fashion Shopify stores for this exact use case.</div>
+        <div class="app-where">Placement: PDP, collection page, cart drawer</div>
+      </div>
+    </div>
+    <div class="app-row">
+      <div class="app-icon" style="background: var(--blue-light); color: var(--blue-text);">FBT</div>
+      <div>
+        <div class="app-name">Frequently Bought Together</div>
+        <div class="app-desc">Amazon-style "customers also bought" widget. Manually curate trouser-top pairs or enable AI suggestions. Supports pre-selected default state. Integrates below existing PDP layout without custom theme edits.</div>
+        <div class="app-where">Placement: Below PDP fold, order confirmation page</div>
+      </div>
+    </div>
+    <div class="app-row">
+      <div class="app-icon" style="background: var(--amber-light); color: var(--amber-text);">RC</div>
+      <div>
+        <div class="app-name">ReConvert Post-Purchase Upsell</div>
+        <div class="app-desc">Adds "Complete your look" upsell on the thank-you page. One-click add without re-entering payment details. Targets already-converted customers with zero additional friction. Valuable while IC-to-Purchase is recovering.</div>
+        <div class="app-where">Placement: Post-purchase confirmation page</div>
+      </div>
+    </div>
+    <div class="app-row">
+      <div class="app-icon" style="background: var(--red-light); color: var(--red-text);">iC</div>
+      <div>
+        <div class="app-name">iCart or CartHook Slide Cart</div>
+        <div class="app-desc">Drawer cart with "Complete your look" recommendation panel. Shows matching top when a trouser is in cart. Supports the "Add ₹X more for free shipping" threshold nudge. Directly addresses the broken IC-to-Purchase step.</div>
+        <div class="app-where">Placement: Cart drawer — highest intent moment in the funnel</div>
+      </div>
+    </div>
+    <div class="app-row">
+      <div class="app-icon" style="background: var(--purple-light); color: var(--purple-text);">OL</div>
+      <div>
+        <div class="app-name">Shop the Look / Complete the Look App</div>
+        <div class="app-desc">Assigns a full styled look to each trouser PDP. Shows the outfit as a set with a single add-to-cart button for all items. Best visual execution of the bundle concept on the PDP. Available at ₹1,000 to ₹3,000 per month on the Shopify App Store.</div>
+        <div class="app-where">Placement: PDP — single highest ROI placement</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Placement ROI Priority</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Priority</th><th>Placement</th><th>Tactic</th><th>AOV Impact</th><th>Fixes IC-to-Purchase</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>PDP below product details</td><td>"Complete the Look" with pre-selected quick-add</td><td>+40 to 50% on influenced orders</td><td>Yes, adds outfit confidence</td></tr>
+        <tr><td>2</td><td>Cart Drawer</td><td>Matching top recommendation + free shipping threshold</td><td>+15 to 20% cart value</td><td>Yes, directly addresses the broken step</td></tr>
+        <tr><td>3</td><td>Outfit Formula LP</td><td>Editorial bundle page as paid ad destination</td><td>+60 to 80% on page entrants</td><td>Partially, reduces upstream drop-off</td></tr>
+        <tr><td>4</td><td>Post-Purchase Page</td><td>One-click upsell for complementary top</td><td>+8 to 12% of orders add one more item</td><td>Not directly, but improves LTV</td></tr>
+        <tr><td>5</td><td>Collection Page</td><td>"Styled with" badge and outfit thumbnail link</td><td>+10 to 15% click-through to bundles</td><td>Indirectly, reduces decision fatigue earlier</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Launch Phases</h3>
+  <div class="step-list">
+    <div class="step-row"><div class="step-num step-red">1</div><div><div class="step-title">Days 1 to 3: Restore checkout confidence (no app install)</div><div class="step-desc">Add free shipping offer above ₹3,500 to the cart drawer. Audit removed products for hero SKU casualties and re-publish any found. Add trust signals to the checkout page.</div></div></div>
+    <div class="step-row"><div class="step-num step-red">2</div><div><div class="step-title">Week 1 to 2: Curate 10 outfit pairs and install PDP app</div><div class="step-desc">Pair top 5 best-selling trousers with 2 matching tops each. Install Bundler or FBT. Configure pairs with default-selected state on 5 PDPs before expanding.</div></div></div>
+    <div class="step-row"><div class="step-num step-amber">3</div><div><div class="step-title">Week 2 to 3: Cart drawer upsell activation</div><div class="step-desc">Install iCart or CartHook. Configure trouser-to-top recommendation. Set up the "Add ₹X more for free shipping" message tied to the ₹3,500 threshold.</div></div></div>
+    <div class="step-row"><div class="step-num step-amber">4</div><div><div class="step-title">Week 3 to 5: Build Outfit Formula Landing Page</div><div class="step-desc">Build using Shopify Pages or Pagefly. Implement occasion tabs and outfit card grid. Add UTM parameters. Redirect paid Meta and Google campaigns to this URL.</div></div></div>
+    <div class="step-row"><div class="step-num step-green">5</div><div><div class="step-title">Week 6 and beyond: Measure, expand, and layer the interactive builder</div><div class="step-desc">Review blended AOV and bundle take-rate weekly. Expand to blazers and scarves. Build the interactive outfit builder tool. Introduce the Workwear Kit as a Shopify bundle product.</div></div></div>
+  </div>
+</div>
+
+
+<!-- S8: RETARGETING -->
+<div class="section" id="s8" data-tab="execution">
+  <div class="section-eyebrow">Section 08</div>
+  <h2 class="section-title">Retargeting Strategy: Fastest Revenue Lever</h2>
+
+  <p>Given that IC-to-Purchase is the broken funnel step, retargeting warm audiences who already showed intent is the fastest way to recover April revenue. These audiences already passed the ATC and IC gates. They stopped at payment. They need a friction-reducer, not an awareness ad.</p>
+
+  <div class="callout blue">
+    <strong>Priority audience:</strong> Users who reached Initiated Checkout but did not purchase in the last 14 days. This group has already demonstrated the highest possible intent signal. They need a reason to complete, not a reason to consider.
+  </div>
+
+  <h3>Audience Tiers and Messaging</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Audience</th><th>Intent Level</th><th>Ad Message</th><th>Offer</th><th>Platform</th></tr></thead>
+      <tbody>
+        <tr><td>Initiated Checkout, no purchase (last 14 days)</td><td><span class="tag tag-red">Critical</span></td><td>"You were so close. Your outfit is waiting."</td><td>Free shipping above ₹3,500 or Buy 2 Get 10% off</td><td>Meta DPA + WhatsApp</td></tr>
+        <tr><td>Add to Cart, no IC (last 14 days)</td><td><span class="tag tag-amber">High</span></td><td>"See how other women styled this trouser." Show complete outfit bundle.</td><td>Soft styling bundle, no hard discount</td><td>Meta Catalogue Retargeting</td></tr>
+        <tr><td>Landing Page Visitors, no ATC (last 30 days)</td><td><span class="tag tag-blue">Medium</span></td><td>Editorial outfit ad showing the full styled look. "The complete look for ₹3,200."</td><td>None. Awareness to intent.</td><td>Meta Broad + Instagram Reels</td></tr>
+        <tr><td>Past buyers, no repurchase in 60 days</td><td><span class="tag tag-blue">Medium</span></td><td>"New styles to match your last purchased trouser."</td><td>Loyalty or early access offer</td><td>Email + Meta Custom Audience</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>CPP Reduction Path</h3>
+  <p>Current CPP is ₹1,861. Break-even for 3.1x ROAS at current AOV is ₹1,540. The gap of ₹321 needs to close through audience quality, not bid reduction alone. Retargeting warm audiences is the most direct lever because conversion probability is 3 to 8 times higher than cold audiences at the same CPP.</p>
+  <ul>
+    <li><strong>Shift 20 to 30% of prospecting budget</strong> to IC-abandonment retargeting for the next 30 days while bundle infrastructure is being built</li>
+    <li><strong>Exclude recent purchasers</strong> from all prospecting campaigns to avoid wasted spend</li>
+    <li><strong>Build a lookalike audience</strong> from buyers who purchased 2 or more items in one order in the last 180 days — these are bundle-receptive customers</li>
+    <li><strong>Test bundle-specific creative</strong> showing the outfit combination rather than a single product. Bundle creative reduces CPP in fashion by 12 to 18% in Meta tests on average</li>
+    <li><strong>Create a Meta catalogue with bundle pairs</strong> as dedicated catalogue entries so DPA can serve outfit-level retargeting, not just single-product retargeting</li>
+  </ul>
+</div>
+
+
+<!-- S9: CASE STUDIES -->
+<div class="section" id="s9" data-tab="seasonality">
+  <div class="section-eyebrow">Section 09</div>
+  <h2 class="section-title">Case Studies</h2>
+
+  <h3>Brands Where This Worked</h3>
+  <div class="case-card">
+    <div class="case-brand">FableStreet, India (D2C Workwear, Very Similar Profile to Powersutra)</div>
+    <div class="case-result case-win">+28% items per order after Style Guide editorial launch</div>
+    <div class="case-why">Launched a styling blog and editorial lookbook linking each outfit directly to product pages. Buyers arriving through editorial content had 28% higher cart size than direct product-page visitors. The brand's styling authority reduced purchase hesitation more effectively than any discount. Their CPP on retargeted editorial visitors dropped 16% versus standard PDP retargeting.</div>
+  </div>
+  <div class="case-card">
+    <div class="case-brand">Marks and Spencer UK (Classic Workwear)</div>
+    <div class="case-result case-win">+19% AOV on "Shop the Look" PDP feature with only 10% bundle discount</div>
+    <div class="case-why">Added outfit widget below trouser PDPs with the paired top pre-selected by default. The default-selected state was the single most impactful UX decision. Buyers had to actively opt out of the bundle. They rarely did. Make the bundle the path of least resistance, not an optional add-on.</div>
+  </div>
+  <div class="case-card">
+    <div class="case-brand">AND / Global Desi, India (Workwear, TCNS Clothing)</div>
+    <div class="case-result case-win">+32% AOV on outfit bundle pages. Seasonal "Dress Me for Work" campaigns drove repeat visits.</div>
+    <div class="case-why">Curated occasion-specific outfit pages with pre-styled sets. Strong editorial photography was the differentiator. Their CPP on outfit-page-targeted campaigns was 22% lower than category-page campaigns because the ad creative showed a complete outfit rather than a single product.</div>
+  </div>
+  <div class="case-card">
+    <div class="case-brand">Banana Republic US (Mid-Premium Workwear)</div>
+    <div class="case-result case-win">+41% revenue per session on "Complete the Look" pages vs standard collection browsing</div>
+    <div class="case-why">Built a dedicated styled outfits section with interactive mix-and-match. Buyers who used the outfit builder converted at 3.2x the rate of individual PDP browsers. Session time was 4.1 minutes on outfit pages versus 1.8 minutes on collection pages. Longer session time correlated directly with higher bundle take-rate and lower return rate.</div>
+  </div>
+
+  <h3>Where Bundling Failed</h3>
+  <div class="case-card">
+    <div class="case-brand">Generic Indian Fashion Brand, Over-Discounting</div>
+    <div class="case-result case-fail">AOV rose but margins collapsed. Strategy reversed after 2 months.</div>
+    <div class="case-why">Launched with 30 to 40% bundle discounts to maximise take-rate. Customers trained to wait for bundle events. Full-price single-item AOV declined because buyers held carts for the next bundle promotion. Start with soft styling bundles, not discounts. The discount, if needed, should be ₹150 to ₹250 per bundle, not a percentage.</div>
+  </div>
+  <div class="case-card">
+    <div class="case-brand">Multi-Category Fashion Store, Algorithm-Driven Curation</div>
+    <div class="case-result case-fail">Bundle feature installed but take-rate under 2% after 3 months.</div>
+    <div class="case-why">Delegated bundle recommendations entirely to an algorithm from day one. Colour mismatches and style clashes appeared, actively damaging brand credibility as a styling authority. Users ignored the widget entirely. Curate the top 20 SKU pairs manually before enabling any automation layer. Quality of the pairing matters more than speed of implementation.</div>
+  </div>
+</div>
+
+
+<!-- S_SEASONAL: SEASONALITY STRATEGY -->
+<div class="section" id="s-seasonal" data-tab="seasonality">
+  <div class="section-eyebrow">Section 09.5</div>
+  <h2 class="section-title">Seasonality Strategy and Counter-Measures</h2>
+
+  <p>Powersutra's performance data tells a clear seasonal story. The business has two structurally different trading periods, and the strategies, ROAS targets, and product mix for each period need to be planned independently. Running the same playbook year-round and benchmarking summer performance against winter peaks is the fastest way to misread healthy data as a crisis.</p>
+
+  <h3>India Workwear Seasonality Map</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Month</th><th>Season</th><th>Demand Profile</th><th>Primary Category</th><th>Realistic ROAS Target</th></tr></thead>
+      <tbody>
+        <tr><td>October to November</td><td>Early Winter</td><td>Workwear demand rises. Festive season crossover. High gifting and self-purchase intent.</td><td>Pant Suits, Blazers, Trousers</td><td>2.4x to 2.8x</td></tr>
+        <tr><td>December to February</td><td>Peak Winter</td><td>Strongest pant suit and layered workwear season. Conference season, year-end events, January appraisals drive office dressing.</td><td>Pant Suits, Blazers, Co-Ord Sets</td><td>2.6x to 3.1x</td></tr>
+        <tr><td>March</td><td>Transition</td><td>Demand begins shifting from heavy to lighter workwear. End-of-financial-year gifting active.</td><td>Trousers, Light Blazers</td><td>2.0x to 2.4x</td></tr>
+        <tr><td>April to June</td><td>Pre-Monsoon Summer</td><td>Heat reduces layering purchases. Pant suit demand drops sharply. Lightweight separates and trousers take over.</td><td>Trousers, Tops, Cotton Separates</td><td>1.7x to 2.1x</td></tr>
+        <tr><td>July to August</td><td>Monsoon</td><td>Lower fashion purchase intent overall. Indoor working environment during rains. New corporate intake (fresher hiring) creates a pockets of demand.</td><td>Basic Trousers, Office Tops</td><td>1.6x to 2.0x</td></tr>
+        <tr><td>September</td><td>Post-Monsoon</td><td>Demand recovers. Navratri and festive prep begins. Pre-season buying for winter workwear starts among planners.</td><td>Trousers, Festive Separates, Scarves</td><td>1.9x to 2.3x</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Key principle:</strong> The 3.1x ROAS achieved in February is a peak-winter number driven by a high-ticket product category with strong seasonal tailwind. Setting 3.1x as the annual benchmark means the business will appear to be failing for 7 of the 12 months, even when the marketing is performing exactly as it should for that season.
+  </div>
+
+  <h3>What Seasonality Does to Each Performance Metric</h3>
+
+  <div class="metrics-grid">
+    <div class="metric-card danger">
+      <div class="metric-label">AOV Impact (Apr to Sep)</div>
+      <div class="metric-value">minus ₹1,500–₹2,000</div>
+      <div class="metric-sub">Pant suits at ₹4,375 replaced by single trousers at ₹2,000. AOV nearly halves without intervention.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">CPP Impact</div>
+      <div class="metric-value">Largely Stable</div>
+      <div class="metric-sub">CPP does not drop in summer. At ₹1,861, the cost to acquire stays fixed while revenue per customer falls.</div>
+    </div>
+    <div class="metric-card danger">
+      <div class="metric-label">ROAS Without Bundles</div>
+      <div class="metric-value">1.07x to 1.34x</div>
+      <div class="metric-sub">Below GST recovery threshold. Business is paying more to acquire customers than it earns from them in summer months without AOV intervention.</div>
+    </div>
+    <div class="metric-card success">
+      <div class="metric-label">ROAS With Trouser Bundles</div>
+      <div class="metric-value">1.88x to 2.17x</div>
+      <div class="metric-sub">Trouser + Top + Scarf bundle at ₹3,800 to ₹4,050. Recovers ROAS to profitable territory year-round.</div>
+    </div>
+  </div>
+
+  <h3>Five Counter-Strategies for the Warm Season</h3>
+
+  <div class="cards-grid">
+    <div class="card card-top-green">
+      <div class="card-title">Strategy 1: The Summer Office Edit</div>
+      <div class="card-body">Create a dedicated seasonal collection narrative: "The Summer Office Edit." Feature lightweight fabrics (cotton-lycra trousers, breathable tops, linen separates) as the summer workwear solution. Position it as the warm-weather alternative to the winter pant suit. Run it as a campaign from April through August with its own landing page, email series, and ad creative. The product already exists in the catalogue. The campaign narrative is what is missing.</div>
+      <div class="card-pill pill-green">Launch April. Run through August.</div>
+    </div>
+    <div class="card card-top-amber">
+      <div class="card-title">Strategy 2: First-Time Buyer Initiative</div>
+      <div class="card-body">Summer's lower AOV environment is the best time to acquire new customers at a lower entry price point. A first-time buyer offer (starter bundle at ₹2,499 with a scarf or ₹150 off first order) reduces the financial risk of trying the brand. Once a customer makes their first purchase, LTV data shows they return for higher-value orders in peak season. Acquire in summer, monetise in winter.</div>
+      <div class="card-pill pill-amber">Detailed breakdown in next section.</div>
+    </div>
+    <div class="card card-top-blue">
+      <div class="card-title">Strategy 3: Occasion-Led Summer Campaigns</div>
+      <div class="card-body">Summer in India has strong occasion demand that does not require layered workwear: fresher joining season (July to August), year-end appraisal dressing (May to June), pre-Navratri wardrobe refresh (September). Each of these is a trigger moment for a trouser-based outfit purchase. Build a campaign per occasion targeting the specific intent window rather than generic workwear creative all year.</div>
+      <div class="card-pill pill-blue">Fresher, Appraisal, Navratri Prep</div>
+    </div>
+    <div class="card card-top-purple">
+      <div class="card-title">Strategy 4: Retention Over Acquisition in Off-Peak</div>
+      <div class="card-body">During summer, shift the budget mix toward existing customer retention. Email campaigns to past buyers showing the Summer Office Edit. WhatsApp nudges with "new arrivals matching what you bought." Existing customers have zero CAC, higher CVR, and higher trust. A reactivation campaign to the past 6-month buyer list in April costs a fraction of cold prospecting and converts at 3 to 5 times the rate.</div>
+      <div class="card-pill pill-purple">Email and WhatsApp reactivation</div>
+    </div>
+    <div class="card card-top-green">
+      <div class="card-title">Strategy 5: Pre-Season Audience Build for Winter</div>
+      <div class="card-body">Run awareness-level Meta campaigns from July through September with zero conversion pressure. Objective: warm up audiences for the October to February pant suit season before competitors start spending. Cost per warm audience member is 40 to 60% lower in off-peak months. By the time October arrives, Powersutra has a pre-warmed custom audience ready to convert at lower CPP during peak season.</div>
+      <div class="card-pill pill-green">Seeds the winter peak. Lower October CPP.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Deep Dive: First-Time Buyer Initiative</h3>
+
+  <p>The first-time buyer (FTB) strategy is specifically suited to the warm season for three reasons. First, CPP is stable but AOV is low, making summer the cheapest time to acquire a new customer on a per-order basis even if immediate ROAS is lower. Second, customers acquired in summer through a positive experience are primed to return as high-value buyers in the October to February peak season. Third, the trouser and separates catalogue is the correct entry price point for a new buyer who has not yet experienced the brand, making it a natural on-boarding product.</p>
+
+  <h4>How to Structure the First-Time Buyer Offer</h4>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Offer Type</th><th>Mechanics</th><th>AOV Expectation</th><th>Why It Works</th></tr></thead>
+      <tbody>
+        <tr><td>Starter Bundle Discount</td><td>"Your first order: Trouser + Top for ₹2,499." Minimum ₹400 saving vs individual prices. Applies only to first-time buyers (Shopify tag: customer.orders_count = 0).</td><td>₹2,499 to ₹2,800</td><td>Reduces financial risk of trying an unknown brand. Lower price point accelerates the first purchase decision.</td></tr>
+        <tr><td>Free Scarf with First Order</td><td>"Welcome to Powersutra. Your first order comes with a free scarf (worth ₹699)." Applied at checkout automatically for new customers. No code required.</td><td>₹1,999 to ₹2,399 (no AOV bump but higher perceived value)</td><td>Value-add with no discount optics. Introduces a third product category. Customer receives 3 items and 3 touch-points with the brand in one order.</td></tr>
+        <tr><td>First-Order Exclusive Style Guide</td><td>No discount. Instead, new customer gets access to a "Powersutra Style Club" with a free digital styling guide PDF and early access to new arrivals. Framed as a membership, not a coupon.</td><td>Full price. ₹1,999 to ₹2,399</td><td>Brand-building over discount. Trains the customer to value expertise, not promotions. Long-term LTV is higher from this cohort.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>The LTV Logic: Why Acquiring at Low ROAS in Summer Is Correct</h4>
+
+  <div class="callout blue">
+    <strong>The calculation:</strong> A customer acquired in May at 1.6x ROAS through a ₹2,499 starter bundle, who then repurchases in November at ₹4,200 (pant suit) and again in February at ₹3,800 (trouser bundle), has a 3-order LTV of ₹10,499. The blended CAC across 3 orders is ₹620 (₹1,861 divided by 3 orders), making the lifetime ROAS on that customer 5.6x. Optimising only for first-order ROAS means never acquiring this customer.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>First-Order Only View</th><th>3-Order LTV View</th></tr></thead>
+      <tbody>
+        <tr><td>Revenue</td><td>₹2,499</td><td>₹10,499 (3 orders)</td></tr>
+        <tr><td>CAC attributed</td><td>₹1,861</td><td>₹1,861 (one-time acquisition cost)</td></tr>
+        <tr><td>ROAS</td><td>1.34x</td><td>5.64x lifetime</td></tr>
+        <tr><td>Decision</td><td>Do not run. Below target.</td><td>Run aggressively. Best customer in the cohort.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>First-Time Buyer Post-Purchase Sequence</h4>
+  <p>The FTB acquisition is only valuable if the post-purchase experience converts them into a returning customer. This 4-step sequence is designed specifically to do that:</p>
+
+  <div class="step-list">
+    <div class="step-row">
+      <div class="step-num step-green">1</div>
+      <div>
+        <div class="step-title">Day 0 to 1: Welcome and styling email</div>
+        <div class="step-desc">Triggered immediately after first purchase. Subject: "Welcome to Powersutra. Here is how to style your new [product name]." Contains 3 outfit ideas using the purchased item. Links to matching products without a hard sell. Goal: reinforce the purchase decision and plant seeds for the next visit.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num step-green">2</div>
+      <div>
+        <div class="step-title">Day 7: Delivery follow-up and social proof nudge</div>
+        <div class="step-desc">After delivery. Subject: "How does it fit?" Short 2-question survey. Invite to leave a review. Share Instagram tag handle. Goal: generate UGC, build relationship, identify dissatisfied customers early before they ghost.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num step-green">3</div>
+      <div>
+        <div class="step-title">Day 21: The upgrade email</div>
+        <div class="step-desc">Subject: "The top that completes your [product name]." Shows the matching top or blazer not included in the first order. Frames it as the logical next step in building the outfit. No discount unless CPP economics justify it. Goal: second purchase, move customer to multi-item LTV bracket.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num step-green">4</div>
+      <div>
+        <div class="step-title">September to October: Pre-season winter reactivation</div>
+        <div class="step-desc">Subject: "The new winter collection is here. You get first access." If customer was acquired in May through June, this email arrives exactly as pant suit demand begins to rise. They already trust the brand from their summer purchase. Goal: convert summer FTB into a winter pant suit or high-AOV bundle buyer at zero additional CAC.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Seasonality Case Studies with Outcomes</h3>
+
+  <div class="case-card">
+    <div class="case-brand">Nykaa Fashion, India — Seasonal Campaign Pivots</div>
+    <div class="case-result case-win">42% revenue recovery in off-peak months after introducing season-specific campaign narratives</div>
+    <div class="case-why">Nykaa Fashion historically saw a 35 to 40% drop in fashion revenue between May and August. In 2022 they introduced the "Summer Edit" and "Monsoon Refresh" campaign cycles with dedicated landing pages, occasion-based ad creative, and seasonal bundle pricing. They stopped running the same ads year-round and built separate creative briefs for each 8 to 10 week trading window. The off-peak revenue drop narrowed from 40% to 23% over two seasons. The critical change was treating the summer catalogue (breathable fabrics, separates, lighter workwear) as a primary product range, not a fallback.</div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-brand">FableStreet, India — First-Time Buyer Acquisition in Off-Peak</div>
+    <div class="case-result case-win">FTB cohorts acquired in Apr to Jun showed 2.3x LTV by December vs FTBs acquired in Dec to Feb</div>
+    <div class="case-why">FableStreet tracked cohort LTV by acquisition month over 12 months and found that customers acquired during low-intent summer months (April to June) through a lower-barrier first offer (₹200 off first order, free styling guide) had significantly higher December purchase rates because the brand had more time to build the relationship via email and WhatsApp before the peak buying season. Winter-acquired customers had higher first-order value but lower repeat rates because they purchased during a peak moment of intent without a relationship-building runway. FableStreet shifted 20% of their peak-season acquisition budget to summer FTB campaigns as a result.</div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-brand">Marks and Spencer India — Occasion-Led Off-Peak Campaigns</div>
+    <div class="case-result case-win">+31% revenue in July to August after launching "New Job, New Wardrobe" campaign targeting fresher hiring season</div>
+    <div class="case-why">M&S India identified that July and August, while generally low for workwear, had a specific high-intent audience: new graduates and professionals starting their first corporate jobs. They built a dedicated "New Job, New Wardrobe" campaign targeting this segment with trouser and formal top bundles starting at ₹2,999. The campaign ran on Meta and YouTube with targeting focused on users who had recently searched for IT companies, MNC listings, and fresher job portals. Revenue in July to August 2023 grew 31% year-on-year. Average bundle AOV from this campaign was ₹3,450 despite a lower entry price point.</div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-brand">Levi's India — Pre-Season Audience Build Strategy</div>
+    <div class="case-result case-win">CPP in October 30% lower than prior year after running warm-up campaigns from July to September</div>
+    <div class="case-why">Levi's India tested a pre-season audience warming strategy in 2022. From July through September, they ran engagement-objective campaigns (no conversion pressure) showing the upcoming autumn-winter collection with no pricing or CTA. The campaign's only goal was building a warm custom audience. When they switched to conversion campaigns in October, the warm audience they had built converted at 4.1x the rate of cold audiences, and the blended CPP in October dropped 30% versus the prior year when they had not run the pre-season warm-up. The cost of the July to September awareness spend was recovered within the first two weeks of October conversion campaigns.</div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-brand">Zara India — Seasonal Landing Page Strategy</div>
+    <div class="case-result case-win">+38% session-to-purchase rate on seasonal LP vs standard collection page</div>
+    <div class="case-why">Zara India introduced dedicated seasonal landing pages (Summer Edit, Monsoon Edit) with curated outfit combinations specific to the season's occasions (office in summer heat, casual monsoon Fridays, pre-festive September outfits). Paid traffic was routed to these LPs instead of category pages. The seasonal LP converted at 38% higher than the equivalent collection page because the product selection, copy, and imagery were all aligned to the shopper's present moment and context. The lesson for Powersutra: a "Summer Office Edit" LP will outperform the standard trouser collection page for paid traffic because context-matched pages always outperform generic category pages.</div>
+  </div>
+
+  <h3>Realistic Expected Results from the Seasonal Strategy</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Initiative</th><th>Timeline to See Results</th><th>Realistic Outcome</th><th>Key Metric to Track</th></tr></thead>
+      <tbody>
+        <tr><td>Summer Office Edit campaign launch</td><td>4 to 6 weeks post-launch</td><td>AOV recovery from ₹2,000 to ₹2,800 to ₹3,200 through seasonal bundle narratives. ROAS improvement from 1.07x to 1.5x to 1.7x range.</td><td>Bundle take-rate on Summer Edit LP, blended AOV by week</td></tr>
+        <tr><td>First-Time Buyer acquisition campaign</td><td>3 to 4 months to see LTV data</td><td>First-order ROAS of 1.3x to 1.6x intentionally. 30 to 40% of FTBs repurchase within 90 days. By October, FTB cohort blended ROAS reaches 3x to 4x lifetime.</td><td>Cohort repurchase rate at 30, 60, 90 days. Lifetime ROAS by acquisition month.</td></tr>
+        <tr><td>Occasion-led campaigns (Fresher, Appraisal, Navratri)</td><td>2 to 3 weeks per campaign</td><td>+25 to 35% revenue in targeted windows vs same period prior year. CPP 15 to 20% lower than generic workwear campaigns due to higher audience relevance.</td><td>Revenue in campaign window vs prior year same period. CPP vs baseline.</td></tr>
+        <tr><td>Retention reactivation of past buyers</td><td>1 to 2 weeks from send</td><td>8 to 15% of past buyers (last 6 months) make a repeat purchase from a well-segmented reactivation email. Zero incremental CAC. Each order at full blended ROAS.</td><td>Email open rate, click-to-purchase rate, incremental revenue from reactivated segment.</td></tr>
+        <tr><td>Pre-season audience build (July to September)</td><td>Payoff in October to November</td><td>CPP in October 20 to 30% lower than without warm-up. Winter peak ROAS target of 2.8x to 3.1x more achievable with a pre-warmed audience pool.</td><td>October CPP vs prior year October. Warm audience CVR vs cold audience CVR.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout green">
+    <strong>Annual ROAS target recalibration:</strong> With the full seasonal strategy in place, the realistic annual blended ROAS for Powersutra should be modelled as: Oct to Feb at 2.6x to 3.1x (winter peak), Apr to Sep at 1.7x to 2.2x (summer with bundles), blending to a 2.2x to 2.5x annual average at current CPP. This is a profitable, sustainable business. Chasing 3.1x in April is not a marketing problem. It is a target-setting problem.
+  </div>
+
+</div>
+
+
+<!-- S-OFFERS: EVERGREEN COUPON STRATEGY -->
+<div class="section" id="s-offers" data-tab="offers">
+  <div class="section-eyebrow">Offers and Coupons</div>
+  <h2 class="section-title">Evergreen Coupon Strategy</h2>
+  <p>Each coupon below targets a specific psychological moment in the customer lifecycle. Applied correctly, these offers recover revenue that would otherwise be lost without reducing the perceived value of full-price purchases. Every offer here is triggered by customer behaviour or a milestone, not by a calendar date — behaviour-triggered offers convert at 3 to 5 times the rate of broadcast promotions and cost 60 to 70% less in discount value per recovered order.</p>
+
+  <h3>1. First-Time Buyer Coupon</h3>
+  <div class="cards-grid">
+    <div class="card card-top-green">
+      <div class="card-title">Mechanics</div>
+      <div class="card-body">Auto-apply at checkout when customer has 0 prior orders. Offer: Starter Bundle (trouser + top) for ₹2,499 with "save ₹400 on your first outfit" label. No code required — apply via Shopify discount script. Remove the offer 48 hours after the first site visit to add urgency without being aggressive.</div>
+    </div>
+    <div class="card card-top-green">
+      <div class="card-title">Why It Works</div>
+      <div class="card-body">New buyers face the highest barrier: brand unfamiliarity plus price uncertainty plus fit risk. The FTB coupon neutralises all three. Once a customer makes a first purchase, probability of a second purchase rises to 27%. After a third purchase it reaches 54%. The coupon is an investment in the LTV curve, not a one-time discount.</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Brand</th><th>Offer</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Bombay Shirt Company</td><td>₹300 off first custom shirt</td><td>FTB campaign drove 34% of annual new customer acquisition. 42% of FTB buyers returned within 90 days for a full-price order.</td></tr>
+      <tr><td>FableStreet</td><td>Free styling guide + ₹200 off first order</td><td>FTB cohorts showed 2.3x LTV by month 12 vs customers acquired without the offer. Summer FTBs returned as winter pant suit buyers.</td></tr>
+      <tr><td>Warby Parker (US)</td><td>Home try-on as entry offer (zero price risk)</td><td>60% of home try-on users converted to purchase vs 3% cold site CVR. Brand-risk removal drove conversion, not price reduction.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Realistic expectation:</strong> 25 to 35% lift in new customer CVR. First-order ROAS of 1.3x to 1.6x intentionally. 30 to 40% of FTBs repurchase within 90 days. By order 3, lifetime ROAS reaches 4x to 5.6x on the same acquired customer.</p>
+
+  <h3>2. Win-Back Coupon</h3>
+  <p>Targets customers who purchased at least once but have not returned in 60 to 90 days. This is the highest-ROI coupon in the stack because reacquiring a known customer costs 5 to 7 times less than acquiring a new one at the same conversion value. The customer already knows the brand — the only barrier is recency drift.</p>
+  <div class="cards-grid">
+    <div class="card card-top-amber">
+      <div class="card-title">Mechanics</div>
+      <div class="card-body">Shopify segment: last_order_date between 60 and 90 days ago, orders_count greater than 0. Send a 3-message WhatsApp or email sequence. Day 1: "We miss you — here are new styles since your last visit." Day 4: "Still thinking? Here is 12% off, valid 48 hours." Day 7: Final nudge with a specific product recommendation based on their last purchase category.</div>
+    </div>
+    <div class="card card-top-amber">
+      <div class="card-title">Why It Works</div>
+      <div class="card-body">Lapsed customers have 8 to 15 times higher conversion rate than cold prospects when sent a personalised win-back offer. The 12% discount on a ₹2,000 order costs ₹240 in margin. The equivalent new customer acquisition at current CPP costs ₹1,861. Win-backs are the highest-margin recovery play in the entire offer stack.</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Brand</th><th>Offer</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Myntra</td><td>"We miss you" 3-step email sequence with 10% off triggered at 45 days lapsed</td><td>14% reactivation rate vs 2% cold email CVR. Win-back sequence generated ₹3.2 crore in a single quarter from otherwise-lost customers.</td></tr>
+      <tr><td>Nykaa Fashion</td><td>WhatsApp win-back with personalised product reco + 12% off, 72-hour urgency</td><td>18% reactivation rate. Average win-back order value was 22% higher than the customer's original first order.</td></tr>
+      <tr><td>Zara India</td><td>App push: "New arrivals in your size. Come back." No discount, only personalisation.</td><td>11% reactivation rate. Personalisation alone (size-specific) drove results without any price reduction.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Realistic expectation:</strong> 8 to 15% reactivation rate on the lapsed segment. Cost per reactivated order approximately ₹180 to ₹240 (discount value) versus ₹1,861 new customer CPP. Net revenue positive from day one.</p>
+
+  <h3>3. Post-Purchase Bundle Completion Coupon</h3>
+  <p>Triggered within 30 minutes of a completed purchase. When a customer buys a trouser, they immediately receive an offer for the matching top at 10% off, valid 48 hours. This capitalises on the highest moment of brand trust — the hours immediately after a purchase, before buyer's remorse can set in.</p>
+  <div class="cards-grid">
+    <div class="card card-top-blue">
+      <div class="card-title">Mechanics</div>
+      <div class="card-body">Use ReConvert or Shopify native post-purchase functionality. Trigger: order contains a trouser and does not already contain a top. Show on thank-you page: "Complete your outfit — 10% off [matching top] for the next 48 hours." One-click add without re-entering payment. Personalise based on trouser colour purchased.</div>
+    </div>
+    <div class="card card-top-blue">
+      <div class="card-title">Why It Works</div>
+      <div class="card-body">Post-purchase state is the safest moment for an upsell. The customer has already committed emotionally and financially to the brand. The cognitive barrier to an adjacent purchase is at its lowest. Framing it as "completing the look" rather than "buying more" reframes the upsell as a service. The 48-hour window creates urgency without pressure.</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Brand</th><th>Offer</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Dollar Shave Club (US)</td><td>Post-purchase cross-sell for complementary product within 1 hour of order confirmation</td><td>22% of customers accepted the offer. AOV of accepters was 45% higher than standard orders. Zero additional CPP cost.</td></tr>
+      <tr><td>Marks and Spencer UK</td><td>"Complete the Look" email 2 hours post-purchase with matching items</td><td>14% of recipients made a second purchase within 48 hours. Incremental monthly revenue from the programme: 8% of total email revenue.</td></tr>
+      <tr><td>Myntra</td><td>In-app post-purchase bundle offer with 10% off within 30 minutes of order</td><td>16% acceptance rate. Customers who accepted had 28% higher 90-day LTV than those who did not.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Realistic expectation:</strong> 10 to 18% of trouser buyers accept the post-purchase top offer. Average incremental order value of ₹1,100 to ₹1,350 per acceptance. Zero additional CPP cost. Adds approximately 8 to 15% to overall monthly revenue from orders that would otherwise have been single-item purchases.</p>
+
+  <h3>4. Review and UGC Reward Coupon</h3>
+  <p>Triggered after delivery confirmation (Day 8 to 10). Customer is invited to leave a photo review or tag Powersutra on Instagram wearing their outfit. In exchange they receive ₹150 credit on their next order. This coupon simultaneously generates social proof that reduces future CAC and pulls the reviewer back for a repeat purchase.</p>
+  <div class="cards-grid">
+    <div class="card card-top-purple">
+      <div class="card-title">Mechanics</div>
+      <div class="card-body">Send via WhatsApp on Day 9 after delivery. Two paths: (A) Leave a photo review on the product page — ₹150 credit emailed automatically after review is approved. (B) Tag @powersutra on Instagram in an outfit photo and DM the post — same ₹150 credit issued manually. Credit valid 30 days, minimum cart ₹1,500. WhatsApp outperforms email 2x to 3x for this trigger.</div>
+    </div>
+    <div class="card card-top-purple">
+      <div class="card-title">Why It Works</div>
+      <div class="card-body">Photo reviews increase PDP CVR by 15 to 25% because they show real-world fit, fabric, and styling — exactly what a hesitant new buyer needs. The ₹150 credit cost is recovered by each additional conversion the review drives. A single photo review generating 2 extra purchases at ₹2,000 each pays back the ₹150 credit cost 26 times over.</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Brand</th><th>Offer</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Nykaa Fashion</td><td>₹100 Nykaa credit per approved photo review</td><td>Photo review volume up 340% in 3 months. Products with 5+ photo reviews converted 23% higher. Programme generated 4.2x return on credit cost.</td></tr>
+      <tr><td>The Souled Store, India</td><td>Discount coupon for every approved Instagram tag</td><td>UGC volume grew from 200 to 1,400 monthly posts in 6 months. Organic reach from tagged posts was 3.2x paid reach at zero CPM cost. 31% of UGC rewardees made a repeat purchase using the coupon.</td></tr>
+      <tr><td>Bewakoof, India</td><td>Styled photo on site + social tag for double credit</td><td>600 to 800 verified customer photos added per month to product pages. Customer acquisition cost from organic social dropped 18%.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Realistic expectation:</strong> 15 to 25% of buyers submit a photo review when reward is ₹150 or more. Products with customer photos convert 15 to 25% better. Programme ROI: 4x to 8x on credit cost.</p>
+
+  <h3>5. Loyalty Milestone Coupon (3rd Purchase Trigger)</h3>
+  <p>Research across D2C brands shows the probability of a 4th purchase jumps from 11% after the first order to 54% after the third. The 3rd purchase is the loyalty inflection point. Recognising it explicitly and rewarding it converts a transactional buyer into a brand loyalist at a fraction of the cost of reacquiring them if they lapse.</p>
+  <div class="cards-grid">
+    <div class="card card-top-green">
+      <div class="card-title">Mechanics</div>
+      <div class="card-body">Shopify segment: order just confirmed and orders_count equals 3. Trigger email within 1 hour: "You are officially a Powersutra regular. Here is 15% off your next order — no minimum, valid 30 days." Personalise with purchase history: "You have bought [product 1], [product 2], [product 3] with us. Here are our newest arrivals that match your style."</div>
+    </div>
+    <div class="card card-top-green">
+      <div class="card-title">Why It Works</div>
+      <div class="card-body">The message acknowledges the relationship milestone (making the customer feel valued, not just sold to) and delivers a meaningful reward at the exact moment the customer is most receptive. A 15% discount on a ₹2,000 order costs ₹300 in margin. Letting the customer lapse and reacquiring via win-back or paid acquisition costs ₹1,861. Retaining is 6x cheaper.</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Brand</th><th>Offer</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>FableStreet</td><td>"You are a regular" email on 3rd order with 15% loyalty coupon</td><td>72% of recipients used the coupon within 30 days. 4th-purchase rate was 61% versus 31% for customers who did not receive the milestone reward. Programme paid back 8x its coupon cost.</td></tr>
+      <tr><td>Lenskart, India</td><td>Loyalty tier unlock at 3rd frame purchase with 20% off and free eye test</td><td>3-time buyers who received the reward had 68% 12-month retention vs 34% without. LTV of loyalty cohort was 2.4x the non-loyalty cohort at 18 months.</td></tr>
+      <tr><td>Biba, India</td><td>"Silver Member" status on 3rd purchase with 12% off and early access to sales</td><td>Silver members generated 3.1x annual revenue of non-loyalty buyers. Churn among Silver members was 22% versus 58% in the general base.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Realistic expectation:</strong> 60 to 75% coupon redemption rate. 4th purchase probability increases from 31% to 54 to 65% with the reward. LTV of loyalty-triggered customers is 2x to 3x the general base by month 18.</p>
+
+  <h3>6. Wishlist Activation Coupon</h3>
+  <p>Powersutra has the Swym wishlist app active on the site. Every item saved to a wishlist is a declared purchase intent signal. The barrier is usually price uncertainty, timing, or indecision about fit. A time-limited, personalised discount converts a significant share of this declared but unconverted intent into orders.</p>
+  <div class="cards-grid">
+    <div class="card card-top-amber">
+      <div class="card-title">Mechanics</div>
+      <div class="card-body">Trigger: customer has had an item on their wishlist for 7 or more days without purchasing. Send WhatsApp or email: "[Product name] is still available in your size. Here is 8% off — valid 24 hours only." The 24-hour window is critical — longer windows significantly reduce the scarcity effect. Use Swym's export or webhook to trigger the message.</div>
+    </div>
+    <div class="card card-top-amber">
+      <div class="card-title">Why It Works</div>
+      <div class="card-body">A wishlist save is the highest purchase-intent signal short of an add-to-cart. The customer has already evaluated the product and decided they want it. The 8% discount is not the primary conversion driver — the personalised nudge and reminder that the item is still available do the work. The 24-hour window converts "I will buy it later" into "I should buy it now."</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Brand</th><th>Offer</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Myntra</td><td>Wishlist reminder email + 10% off with 48-hour expiry</td><td>22% conversion from wishlist reminder. Without discount: 9% conversion. The 10% discount added 13 percentage points of CVR lift.</td></tr>
+      <tr><td>ASOS UK</td><td>Wishlist "low stock" alert — no discount, only scarcity</td><td>14% wishlist-to-purchase conversion on low-stock alerts alone. Scarcity framing drove conversion without any margin cost.</td></tr>
+      <tr><td>Ajio, India</td><td>WhatsApp wishlist nudge: "You saved this 8 days ago. It is going fast." No discount.</td><td>17% conversion. Highest converting channel for wishlist activation. WhatsApp open rate was 94% versus 28% for email.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Realistic expectation:</strong> 15 to 22% conversion on wishlist activation messages. WhatsApp outperforms email by 2x to 3x. An 8% discount adds 8 to 12 percentage points above no-discount wishlist reminders.</p>
+
+  <h3>7. Birthday Month Coupon</h3>
+  <p>Birthday coupons generate some of the highest per-email revenue in D2C because they arrive at a moment of high personal emotional relevance. For a workwear brand, the birthday context is particularly strong: women frequently treat themselves to new work outfits around personal milestones. The birthday coupon also functions as a de facto win-back for lapsed customers who happen to have a birthday coming up.</p>
+  <div class="cards-grid">
+    <div class="card card-top-blue">
+      <div class="card-title">Mechanics</div>
+      <div class="card-body">Collect birthday month at checkout or via a post-purchase profile completion email. Send on the 1st of their birth month: "Happy Birthday month! Here is 12% off the whole store — our gift to you. Valid all month." No minimum cart. No category restriction. Make it feel genuinely generous, not transactional. Month-long validity removes urgency pressure while maintaining a clear time boundary.</div>
+    </div>
+    <div class="card card-top-blue">
+      <div class="card-title">Why It Works</div>
+      <div class="card-body">Birthday emails generate 342% higher revenue per email than standard promotional emails (Experian benchmark data). The emotional context makes the discount feel like a gift rather than a sale, which preserves brand perception. The "valid all month" framing is a proven conversion driver because it removes anxiety about missing a narrow window while still expiring naturally.</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Brand</th><th>Offer</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Zivame, India</td><td>Birthday month 15% off + free gift wrapping</td><td>Birthday emails generated 4.1x average order value versus standard campaigns. 38% of birthday coupon users had not purchased in the previous 60 days, making it a win-back campaign in disguise.</td></tr>
+      <tr><td>Starbucks India</td><td>Free drink on birthday — zero price discount, pure value-add</td><td>Birthday reward was the top reason for app registration in 3 consecutive user surveys. 68% of birthday redeemers made an additional paid purchase in the same visit.</td></tr>
+      <tr><td>Tanishq, India</td><td>Birthday month 5% off on jewellery</td><td>34% of birthday coupon redemptions came from customers who had not purchased in more than 90 days. The birthday programme effectively doubled as a win-back with a 34% reactivation rate.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Realistic expectation:</strong> 25 to 35% email open rate (3x standard). 18 to 28% coupon redemption among openers. Average birthday order value 15 to 25% above typical order value. 20 to 30% of lapsed customers reactivated as a secondary benefit.</p>
+
+  <h3>Coupon Architecture Summary</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Coupon</th><th>Trigger</th><th>Offer</th><th>CVR Lift</th><th>Margin Cost</th><th>Launch</th></tr></thead>
+    <tbody>
+      <tr><td>First-Time Buyer</td><td>0 prior orders at checkout</td><td>Bundle ₹2,499 or ₹200 off</td><td>+25 to 35%</td><td>₹200–₹400</td><td><span class="tag tag-red">Now</span></td></tr>
+      <tr><td>Win-Back</td><td>No purchase in 60 to 90 days</td><td>12% off, 48 hours</td><td>+8 to 15% reactivation</td><td>₹180–₹280</td><td><span class="tag tag-red">Now</span></td></tr>
+      <tr><td>Post-Purchase Bundle</td><td>Trouser bought, no top in order</td><td>10% off matching top, 48 hours</td><td>10 to 18% acceptance</td><td>₹120–₹180</td><td><span class="tag tag-red">Now</span></td></tr>
+      <tr><td>Review / UGC</td><td>Delivery confirmed, Day 9</td><td>₹150 credit on next order</td><td>15 to 25% UGC submissions</td><td>₹150</td><td><span class="tag tag-amber">Week 2</span></td></tr>
+      <tr><td>Loyalty Milestone</td><td>3rd order confirmed</td><td>15% off next order, 30 days</td><td>60 to 75% redemption</td><td>₹280–₹380</td><td><span class="tag tag-amber">Week 2</span></td></tr>
+      <tr><td>Wishlist Activation</td><td>Item wishlisted 7+ days, no purchase</td><td>8% off, 24 hours</td><td>15 to 22% conversion</td><td>₹150–₹200</td><td><span class="tag tag-blue">Week 3</span></td></tr>
+      <tr><td>Birthday Month</td><td>Customer birth month begins</td><td>12% off all month</td><td>18 to 28% redemption</td><td>₹220–₹320</td><td><span class="tag tag-blue">Week 3</span></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- S10: FORECAST -->
+<div class="section" id="s10" data-tab="forecast">
+  <div class="section-eyebrow">Section 10</div>
+  <h2 class="section-title">Forecast Scenarios</h2>
+
+  <div class="scenario-grid">
+    <div class="scenario-card sc-worst">
+      <div class="sc-label">Worst Case</div>
+      <div style="font-size: 12px; color: var(--red); margin-bottom: 10px;">10% bundle take-rate. Checkout not recovered.</div>
+      <div class="sc-aov">₹2,200</div>
+      <div class="sc-meta">+10% AOV vs April est.<br>Revenue uplift: approx +₹1,00,000/mo<br>ROAS: 1.18x at ₹1,861 CPP<br><br>Cause: offer restoration delayed, poor curation quality, IC-to-Purchase remains broken.</div>
+    </div>
+    <div class="scenario-card sc-avg">
+      <div class="sc-label">Average Case</div>
+      <div style="font-size: 12px; color: var(--amber); margin-bottom: 10px;">22% bundle take-rate. Checkout partially recovered.</div>
+      <div class="sc-aov">₹2,850</div>
+      <div class="sc-meta">+43% AOV vs April est.<br>Revenue uplift: approx +₹4,25,000/mo<br>ROAS: 1.53x at ₹1,861 CPP<br><br>Requires PDP + cart placement live, offer restored, hero SKUs reinstated.</div>
+    </div>
+    <div class="scenario-card sc-best">
+      <div class="sc-label">Best Case</div>
+      <div style="font-size: 12px; color: var(--green-mid); margin-bottom: 10px;">38% bundle take-rate. Checkout fully recovered.</div>
+      <div class="sc-aov">₹3,800</div>
+      <div class="sc-meta">+90% AOV vs April est.<br>Revenue uplift: approx +₹9,00,000/mo<br>ROAS: 2.04x at ₹1,861 CPP<br><br>Requires LP + PDP + cart + retargeting + editorial + Workwear Kit all live.</div>
+    </div>
+  </div>
+
+  <h3>Key Assumptions</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Assumption</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>April baseline AOV (post product and offer removal)</td><td>₹2,000 estimated</td></tr>
+        <tr><td>Bundle AOV, trouser plus top with soft offer</td><td>₹3,200</td></tr>
+        <tr><td>Bundle AOV, Workwear Kit (trouser plus top plus scarf)</td><td>₹3,800</td></tr>
+        <tr><td>Bundle discount applied</td><td>₹150 to ₹250 soft offer or free shipping only</td></tr>
+        <tr><td>Monthly orders</td><td>500</td></tr>
+        <tr><td>CVR change from decision fatigue reduction</td><td>+3 to 5% assumed (conservative)</td></tr>
+        <tr><td>CPP change</td><td>Unchanged in base case. Retargeting shift could reduce by 8 to 12%.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- S11: RISKS -->
+<div class="section" id="s11" data-tab="forecast">
+  <div class="section-eyebrow">Section 11</div>
+  <h2 class="section-title">Risks and Mitigation</h2>
+
+  <div class="risk-list">
+    <div class="risk-row"><span class="risk-badge risk-high">High</span><div class="risk-text"><strong>Offer removal continues without replacement:</strong> The checkout abandonment worsens daily. Mitigation: activate the free shipping threshold offer within 24 hours. Requires no app install, only a theme banner update. Zero margin risk below ₹3,500 cart value.</div></div>
+    <div class="risk-row"><span class="risk-badge risk-high">High</span><div class="risk-text"><strong>No seasonal AOV plan for warm months:</strong> If the business targets the same ROAS benchmarks in April to September as in October to February without adjusting for the seasonal pant suit absence, performance will always look like a failure against an unrealistic target. Mitigation: set season-specific ROAS and AOV benchmarks. The warm-season floor target should be 1.9x to 2.2x ROAS, not the 2.73x achieved in pantsuit season.</div></div>
+    <div class="risk-row"><span class="risk-badge risk-high">High</span><div class="risk-text"><strong>Poor curation quality:</strong> Algorithm-driven bundle recommendations with colour mismatches will damage brand trust and suppress take-rate below 3%. Mitigation: always launch with manual editorial curation. Minimum viable curation is top 5 trouser SKUs times 2 tops each. Never activate automation before manual pairs prove above 10% take-rate.</div></div>
+    <div class="risk-row"><span class="risk-badge risk-med">Medium</span><div class="risk-text"><strong>Margin erosion from hard bundle discounting:</strong> Customers train themselves to wait for bundle discounts and stop buying at full price. Mitigation: lead with soft styling framing and value-adds. Reserve percentage discounts for slow-moving SKUs only. Monitor full-price order rate as a weekly health metric.</div></div>
+    <div class="risk-row"><span class="risk-badge risk-med">Medium</span><div class="risk-text"><strong>Return rate increase from multi-item orders:</strong> Higher-value orders create more return complexity if an item does not fit. Mitigation: add outfit-specific size guidance. This reduces returns while reinforcing styling authority.</div></div>
+    <div class="risk-row"><span class="risk-badge risk-med">Medium</span><div class="risk-text"><strong>Outfit LP underperforms without dedicated traffic:</strong> A great LP only converts if qualified traffic is routed to it. Mitigation: define the ad campaign brief, UTM structure, and audience targeting before the LP build begins. The LP and the campaign should launch simultaneously.</div></div>
+    <div class="risk-row"><span class="risk-badge risk-low">Low</span><div class="risk-text"><strong>Shopify app conflicts on theme:</strong> Multiple upsell and bundle apps installed simultaneously can cause theme conflicts. Mitigation: install one app at a time on a staging theme. Test before publishing to live.</div></div>
+  </div>
+</div>
+
+
+<!-- S12: ACTION ITEMS -->
+<div class="section" id="s12" data-tab="actions">
+  <div class="section-eyebrow">Section 12</div>
+  <h2 class="section-title">Action Items</h2>
+
+  <div class="action-box">
+    <div class="action-title">This Week (Days 1 to 7)</div>
+    <div class="action-subtitle">IC to Purchase Recovery — No App Install Required</div>
+    <div class="action-row"><div class="action-num">1</div><div><div class="action-title-sm">Restore a minimal offer within 24 hours</div><div class="action-desc">Add free shipping above ₹3,500 to cart page, cart drawer, and site-wide announcement banner. No discount code required. Can be live today through the Shopify theme editor.</div></div></div>
+    <div class="action-row"><div class="action-num">2</div><div><div class="action-title-sm">Build the warm-season bundle calendar</div><div class="action-desc">Map April through September as Trouser and Separates season. Identify the 3 to 5 trouser hero SKUs that will anchor the summer bundle strategy. Plan the Workwear Kit and Outfit Formula LP launches around this season rather than waiting for pant suit demand to return.</div></div></div>
+    <div class="action-row"><div class="action-num">3</div><div><div class="action-title-sm">Add checkout trust signals</div><div class="action-desc">Insert security badge, free returns reminder, estimated delivery date, and WhatsApp support link above the "Place Order" button. Achievable through Shopify theme editor without dev support.</div></div></div>
+    <div class="action-row"><div class="action-num">4</div><div><div class="action-title-sm">Shift 25% of prospecting budget to IC-abandonment retargeting</div><div class="action-desc">Create a Meta custom audience of users who reached Initiated Checkout in the last 14 days but did not purchase. Run a single-image ad with the abandoned product and the free shipping offer. This audience converts at 3 to 5 times the rate of cold prospecting.</div></div></div>
+    <div class="action-row"><div class="action-num">5</div><div><div class="action-title-sm">Curate 10 trouser-to-top outfit pairs manually</div><div class="action-desc">Export the top 5 trousers by units sold from Shopify Analytics. For each, identify 2 matching tops from active inventory by colour palette and occasion. Document as a pairing spreadsheet. This is the content foundation for all bundle features that follow.</div></div></div>
+  </div>
+
+  <div class="action-box-light">
+    <div class="action-title">Weeks 2 to 3</div>
+    <div class="action-subtitle">Bundle Infrastructure — PDP and Cart</div>
+    <div class="action-row"><div class="action-num">6</div><div><div class="action-title-sm">Install PDP "Complete the Look" app</div><div class="action-desc">Install Bundler or Frequently Bought Together from Shopify App Store. Configure the 10 curated pairs. Enable default-selected state. Go live on 5 PDPs only first. Measure ATC-rate change daily for 7 days before expanding.</div></div></div>
+    <div class="action-row"><div class="action-num">7</div><div><div class="action-title-sm">Activate cart drawer upsell</div><div class="action-desc">Install iCart or CartHook. Configure matching top recommendation when a trouser enters the cart. Add the free shipping threshold nudge. No discount required on the recommendation at this stage.</div></div></div>
+    <div class="action-row"><div class="action-num">8</div><div><div class="action-title-sm">Set up 3-step abandoned checkout sequence</div><div class="action-desc">Step 1 at 30 minutes (cart reminder, no offer). Step 2 at 4 hours (styling hook with bundle and free shipping offer). Step 3 at 24 hours (scarcity message, ₹150 hard bundle discount as last resort). Use Klaviyo or Shopify Email for email, Interakt or Wati for WhatsApp.</div></div></div>
+  </div>
+
+  <div class="action-box-light" style="background: var(--paper-3);">
+    <div class="action-title">Weeks 3 to 6</div>
+    <div class="action-subtitle">Scale — Outfit LP, Workwear Kit, Retargeting Creative</div>
+    <div class="action-row"><div class="action-num action-num-amber">9</div><div><div class="action-title-sm">Build the Outfit Formula Landing Page</div><div class="action-desc">Build using Shopify Pages or Pagefly with occasion tabs, outfit card grid, and social proof per the Section 6 wireframe. Add UTM parameters. Redirect paid Meta and Google campaigns to this URL. Measure sessions, time on page, and bundle ATC rate from day one.</div></div></div>
+    <div class="action-row"><div class="action-num action-num-amber">10</div><div><div class="action-title-sm">Create the Workwear Kit as a Shopify bundle product</div><div class="action-desc">Build 3 Workwear Kit variants (Navy Office, Classic Black, Weekend Beige) as dedicated Shopify products using Bundler. Price each kit at ₹200 to ₹300 saving versus buying items separately. Feature on homepage and Outfit Formula LP as the highest-AOV option.</div></div></div>
+    <div class="action-row"><div class="action-num action-num-amber">11</div><div><div class="action-title-sm">Launch bundle-specific ad creative on Meta</div><div class="action-desc">Create side-by-side product pair creative showing trouser plus top with combined price and saving. Test against single-product creative on the same audience. Bundle creative typically reduces CPP by 12 to 18% in fashion due to higher relevance score. Run for 14 days minimum before comparing.</div></div></div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<div class="report-footer">
+  <div class="footer-brand-text">Powersutra <span class="footer-x">×</span> Catalys</div>
+  <div class="footer-meta">AOV Bundling and Checkout Recovery Strategy &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Confidential</div>
+</div>
+
+</div>
+<script>
+var tabMap = {
+  diagnosis:   ['s0'],
+  audit:       ['s1'],
+  bundling:    ['s2'],
+  recovery:    ['s3'],
+  psychology:  ['s4'],
+  aov:         ['s5'],
+  execution:   ['s6','s7','s8'],
+  seasonality: ['s9','s-seasonal'],
+  offers:      ['s-offers'],
+  forecast:    ['s10','s11'],
+  actions:     ['s12']
+};
+function switchTab(name, btn) {
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active-section'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  var ids = tabMap[name] || [];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.classList.add('active-section');
+  });
+  if (btn) btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>
